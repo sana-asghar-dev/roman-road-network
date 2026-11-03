@@ -59,6 +59,7 @@ data/raw/*.shx
 data/raw/*.prj
 data/raw/*.zip
 data/raw/*.csv
+data/interim/*.gpkg
 
 # But DO commit the cities catalog CSV and processed outputs
 !data/processed/*.csv
