@@ -156,8 +156,10 @@
 - Pleiades Gazetteer (2025, CC BY 3.0 US)
 - ORBIS (Scheidel et al., 2012, CC BY 3.0)
 
-**Git Commit Hash:** `ee763c0`
+**Git Commit Hash:** `1ec6a22`
 
-**Next Goal:**
-- Ready for end-user deployment and running `python scripts/run_pipeline.py` upon download of raw Itiner-e and Pleiades files.
+**Final Status:**
+- All 15 development milestones are fully completed, tested, documented, and committed.
+- Both the research pipeline (`src/`, `scripts/run_pipeline.py`) and the web layer (`app/`, `run.py`) are fully functional with pre-populated baseline datasets in `data/processed/` and `data/exports/`.
+- Repository working tree is clean.
 
