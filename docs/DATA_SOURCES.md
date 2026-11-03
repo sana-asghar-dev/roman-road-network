@@ -159,3 +159,4 @@ All software is open-source. Full citations per library:
 | Date | Changed By | Change Description |
 |------|-----------|-------------------|
 | 2026-11-04 | DH Roman Roads Project | Initial DATA_SOURCES.md created (Milestone 1–2) |
+

@@ -84,3 +84,4 @@ instance/
 
 # ruff
 .ruff_cache/
+

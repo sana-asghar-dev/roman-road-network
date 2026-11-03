@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-lg-5 py-4">
+    <div class="row align-items-center mb-4">
+        <div class="col-md-8">
+            <h1 class="h3 fw-bold text-roman-crimson mb-1">Spatial Network Geography: Roman Italy</h1>
+            <p class="text-muted mb-0">
+                Interactive Folium GIS visualization with Itiner-e Roman road alignments, settlement nodes sized by Betweenness Centrality, and styled by K-means clusters (k=3).
+            </p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <a href="{{ url_for('static', filename='../data/exports/roman_roads_map.png') }}" target="_blank" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-file-earmark-image me-1"></i> Static Publication Map (300 DPI)
+            </a>
+        </div>
+    </div>
+
+    <!-- Map Container -->
+    <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+        <div class="card-body p-0">
+            {% if folium_html %}
+                <div style="height: 750px; width: 100%;">
+                    {{ folium_html|safe }}
+                </div>
+            {% else %}
+                <div class="p-5 text-center bg-light">
+                    <i class="bi bi-geo-alt-fill text-muted display-4 mb-3 d-block"></i>
+                    <h4 class="text-secondary">Folium Map Not Found</h4>
+                    <p class="text-muted max-w-md mx-auto" style="max-width: 500px;">
+                        The standalone interactive HTML map has not been compiled yet. Run the pipeline script to construct the map with road geometry layers and settlement markers.
+                    </p>
+                    <code class="d-inline-block bg-white border px-3 py-2 rounded text-dark">python scripts/run_pipeline.py</code>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Map Reading & Cartographic Guide -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Cartographic Legend</h5>
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
+                    <li class="d-flex align-items-center">
+                        <span class="rounded-circle me-2 d-inline-block" style="width: 14px; height: 14px; background: #E69F00; border: 1px solid #000;"></span>
+                        <strong>Cluster A:</strong>&nbsp;High-Connectivity Hubs
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <span class="rounded-circle me-2 d-inline-block" style="width: 14px; height: 14px; background: #56B4E9; border: 1px solid #000;"></span>
+                        <strong>Cluster B:</strong>&nbsp;Regional Connectors
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <span class="rounded-circle me-2 d-inline-block" style="width: 14px; height: 14px; background: #009E73; border: 1px solid #000;"></span>
+                        <strong>Cluster C:</strong>&nbsp;Peripheral / Low-Centrality Cities
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <span class="d-inline-block me-2" style="width: 24px; height: 3px; background: #8B5E3C;"></span>
+                        <strong>Itiner-e Road Alignments:</strong>&nbsp;Roman Highway Geometries
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Spatial Snapping & Projection Rationale</h5>
+                <p class="small text-muted mb-0">
+                    Geometries were reprojected from WGS84 (<code>EPSG:4326</code>) into the metric <strong>UTM Zone 32N</strong> (<code>EPSG:32632</code>) coordinate system to guarantee accurate Euclidean metric buffers in metres. Settlement coordinates from Pleiades were snapped to the nearest road network node within documented tolerances (threshold: 10 km). Nodes are scaled proportionally to unweighted betweenness centrality to emphasize highway junction hubs.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

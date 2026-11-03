@@ -298,3 +298,4 @@ A full discussion of research limitations is provided in `docs/RESEARCH_LIMITATI
 - Pleiades (2025). Data for download. https://pleiades.stoa.org/downloads
 - Scheidel, W. et al. (2012). ORBIS. Stanford University. https://orbis.stanford.edu/
 - Talbert, R. J. A. (Ed.). (2000). *Barrington Atlas of the Greek and Roman World*. Princeton University Press.
+

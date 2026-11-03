@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="mb-4">
+        <h1 class="h3 fw-bold text-roman-crimson mb-1">Unsupervised Machine Learning: K-Means Clustering</h1>
+        <p class="text-muted mb-0">
+            Partitioning 45 Roman Italian cities into empirical connectivity groups based on standardized Degree and Betweenness Centrality (<code>k=3</code>, <code>random_state=42</code>).
+        </p>
+    </div>
+
+    <!-- Scatter Plot & Cluster Centroids -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Centrality Feature Space: Degree vs. Betweenness</h5>
+                <p class="small text-muted mb-3">
+                    Each point represents a city. Colors denote K-Means cluster assignment. Notice how Cluster A separates along the upper-right axis of high junction count and high bridging capacity.
+                </p>
+                <div id="scatterPlot" style="height: 480px;"></div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Cluster Profiles & Centroids</h5>
+                <p class="small text-muted mb-3">Post-hoc qualitative profiles derived from mean network centrality coordinates.</p>
+                
+                <div class="d-flex flex-column gap-3">
+                    <div class="p-3 rounded border border-warning bg-warning-subtle">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="badge badge-cluster-a me-2">Cluster A</span>
+                            <strong class="text-dark small">High-Connectivity Hubs</strong>
+                        </div>
+                        <p class="fs-xs mb-0 text-muted">
+                            Macro-capitals & imperial gateways (e.g., Roma, Mediolanum, Bononia). Command primary road arteries across peninsular sectors.
+                        </p>
+                    </div>
+
+                    <div class="p-3 rounded border border-info bg-info-subtle">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="badge badge-cluster-b me-2">Cluster B</span>
+                            <strong class="text-dark small">Regional Connectors</strong>
+                        </div>
+                        <p class="fs-xs mb-0 text-muted">
+                            Secondary administrative centers and junction towns (e.g., Capua, Verona, Ariminum). Link provincial basins to main trunk roads.
+                        </p>
+                    </div>
+
+                    <div class="p-3 rounded border border-success bg-success-subtle">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="badge badge-cluster-c me-2">Cluster C</span>
+                            <strong class="text-dark small">Peripheral / Terminal Cities</strong>
+                        </div>
+                        <p class="fs-xs mb-0 text-muted">
+                            Dead-ends, mountain municipia, or maritime port termini (e.g., Rhegium, Buxentum, Puteoli) whose overland connectivity is structurally restricted.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cluster Profiles Table & Evaluation Metrics -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Empirical Cluster Statistics</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-0 small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Cluster</th>
+                                <th>Profile</th>
+                                <th class="text-center">Count</th>
+                                <th class="text-center">Mean Degree</th>
+                                <th class="text-center">Mean Betweenness</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if cluster_profiles %}
+                                {% for prof in cluster_profiles %}
+                                <tr>
+                                    <td>
+                                        {% if prof.cluster_label == 'A' %}
+                                        <span class="badge badge-cluster-a">A</span>
+                                        {% elif prof.cluster_label == 'B' %}
+                                        <span class="badge badge-cluster-b">B</span>
+                                        {% else %}
+                                        <span class="badge badge-cluster-c">C</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="fw-semibold">{{ prof.cluster_description }}</td>
+                                    <td class="text-center">{{ prof.n_cities }}</td>
+                                    <td class="text-center font-monospace">{{ "%.4f"|format(prof.mean_degree|float) }}</td>
+                                    <td class="text-center font-monospace">{{ "%.4f"|format(prof.mean_betweenness|float) }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-3"><em>No cluster profiles available yet.</em></td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Silhouette Score Evaluation (k = 2 to 5)</h5>
+                <p class="small text-muted mb-2">Validating cluster partition separation across candidate k-values.</p>
+                <div id="silhouetteChart" style="height: 220px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const scatterTraces = {{ scatter_traces|safe }};
+        const silLabels = {{ sil_labels|safe }};
+        const silValues = {{ sil_values|safe }};
+
+        // Render Scatter Plot
+        if (scatterTraces && scatterTraces.length > 0) {
+            const traces = scatterTraces.map(t => ({
+                x: t.x,
+                y: t.y,
+                mode: 'markers+text',
+                type: 'scatter',
+                name: t.name,
+                text: t.text,
+                textposition: 'top center',
+                textfont: { size: 9, family: 'Inter' },
+                marker: { size: 10, color: t.colour, line: { color: '#222', width: 0.5 } }
+            }));
+
+            const layout = {
+                xaxis: { title: 'Degree Centrality (Unweighted)', automargin: true },
+                yaxis: { title: 'Betweenness Centrality (Unweighted)', automargin: true },
+                margin: { l: 60, r: 20, t: 20, b: 50 },
+                legend: { orientation: 'h', y: -0.2 },
+                hovermode: 'closest',
+                font: { family: 'Inter, sans-serif' }
+            };
+
+            Plotly.newPlot('scatterPlot', traces, layout, {responsive: true, displayModeBar: false});
+        }
+
+        // Render Silhouette Bar
+        if (silLabels && silLabels.length > 0) {
+            const silTrace = {
+                x: silLabels.map(k => 'k = ' + k),
+                y: silValues,
+                type: 'bar',
+                marker: {
+                    color: silLabels.map(k => k === '3' ? '#722F37' : '#adb5bd')
+                }
+            };
+            const silLayout = {
+                margin: { l: 40, r: 10, t: 10, b: 40 },
+                yaxis: { title: 'Silhouette Score', range: [0, 1] },
+                font: { family: 'Inter, sans-serif' }
+            };
+            Plotly.newPlot('silhouetteChart', [silTrace], silLayout, {responsive: true, displayModeBar: false});
+        }
+    });
+</script>
+{% endblock %}

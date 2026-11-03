@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="mb-4">
+                <span class="badge bg-warning text-dark px-3 py-2 text-uppercase mb-2 fw-bold">Academic Documentation</span>
+                <h1 class="display-6 fw-bold text-roman-crimson mb-2">Methodology, Sources & Research Limitations</h1>
+                <p class="lead text-muted fs-6">
+                    Mathematical definitions, Coordinate Reference Systems, topological reduction rules, and crucial Digital Humanities epistemological caveats.
+                </p>
+            </div>
+
+            <!-- Methodology Section -->
+            <div class="card bg-white shadow-sm border-0 p-4 mb-4">
+                <h3 class="h4 text-roman-crimson mb-3">1. Topological Road-to-City Reduction</h3>
+                <div class="prose">
+                    <p>
+                        A major methodological challenge in historical GIS is translating continuous physical road vector lines into an analytical node-link graph between ancient settlements without fabricating arbitrary connections or relying on naive Euclidean proximity.
+                    </p>
+                    <p>
+                        Our pipeline executes a <strong>two-stage spatial construction</strong>:
+                    </p>
+                    <ol>
+                        <li>
+                            <strong>Stage A (Primary Road Topology):</strong> Raw road segment vectors from Itiner-e are reprojected from WGS84 into the metric <code>EPSG:32632</code> (UTM Zone 32N) CRS. MultiLineString geometries are exploded and endpoints within a documented micro-tolerance (250m) are snapped to heal digitization artifacts.
+                        </li>
+                        <li>
+                            <strong>Stage B (City Contraction):</strong> Pleiades settlement coordinates are snapped to the nearest road network node. An undirected edge $(u, v)$ is instantiated between two Roman cities if and only if a traversable path connects them along the underlying road network <em>without traversing an intermediate selected city</em>. Edge weights reflect cumulative metric road distances in kilometres.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Centrality Formulations -->
+            <div class="card bg-white shadow-sm border-0 p-4 mb-4">
+                <h3 class="h4 text-roman-crimson mb-3">2. Mathematical Centrality Measures</h3>
+                <div class="prose">
+                    <p>Using <code>NetworkX 3.3</code>, we compute two complementary dimensions of network position:</p>
+                    <div class="row g-4 my-2">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded border">
+                                <h6 class="fw-bold text-dark">Degree Centrality</h6>
+                                <p class="small text-muted mb-2">
+                                    Normalized fraction of direct connections incident to node $v$:
+                                </p>
+                                <div class="text-center font-monospace py-2 bg-white rounded border small">
+                                    C<sub>D</sub>(v) = k<sub>v</sub> / (n - 1)
+                                </div>
+                                <p class="small text-muted mt-2 mb-0">
+                                    Reflects local intersection density and radiating highway count.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded border">
+                                <h6 class="fw-bold text-dark">Betweenness Centrality</h6>
+                                <p class="small text-muted mb-2">
+                                    Fraction of all shortest paths passing through node $v$:
+                                </p>
+                                <div class="text-center font-monospace py-2 bg-white rounded border small">
+                                    C<sub>B</sub>(v) = &sum;<sub>s&ne;v&ne;t</sub> (&sigma;<sub>st</sub>(v) / &sigma;<sub>st</sub>) &times; 2/((n-1)(n-2))
+                                </div>
+                                <p class="small text-muted mt-2 mb-0">
+                                    Reflects systemic broker role and vulnerability to travel disruption.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Sources -->
+            <div class="card bg-white shadow-sm border-0 p-4 mb-4">
+                <h3 class="h4 text-roman-crimson mb-3">3. Primary Data Sources & Attribution</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Source</th>
+                                <th>Citation / Reference</th>
+                                <th>Licence</th>
+                                <th>Role in Project</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Itiner-e</strong></td>
+                                <td>de Soto et al. (2025), <em>Scientific Data</em>, Nature Portfolio.</td>
+                                <td><span class="badge bg-secondary">CC BY 4.0</span></td>
+                                <td>Roman road segment vector geometries and names.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pleiades</strong></td>
+                                <td>Pleiades Project (2025), Stoa Consortium.</td>
+                                <td><span class="badge bg-secondary">CC BY 3.0 US</span></td>
+                                <td>Settlement identifiers, ancient/modern toponyms, representative coordinates.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ORBIS</strong></td>
+                                <td>Scheidel, Meeks, & Weiland (2012), Stanford University.</td>
+                                <td><span class="badge bg-secondary">CC BY 3.0</span></td>
+                                <td>Contextual reference for Roman transport friction and maritime costs.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Critical DH Limitations -->
+            <div class="card border-warning bg-warning-subtle p-4 mb-4">
+                <h3 class="h4 text-dark mb-3"><i class="bi bi-shield-exclamation text-warning me-2"></i>Critical Digital Humanities Principles & Limitations</h3>
+                <div class="prose text-dark">
+                    <p>
+                        <strong>1. Terrestrial Bias (Exclusion of Maritime & Fluvial Routes):</strong>
+                        Ancient Roman bulk logistics and passenger transit relied heavily on cabotage navigation and river barges (Po, Tiber, Arno). ORBIS demonstrates that sea travel was up to 40–60 times cheaper than overland carriage. Consequently, coastal emporia like <em>Ostia</em>, <em>Puteoli</em>, and <em>Brundisium</em> exhibit artificially depressed terrestrial betweenness centrality despite immense historical importance.
+                    </p>
+                    <p>
+                        <strong>2. Preservation & Archaeological Bias:</strong>
+                        The Itiner-e dataset reflects recorded archaeological survivals and modern scholarly attention. Mountainous or rural itineraries with diminished monumental paving may be underrepresented.
+                    </p>
+                    <p class="mb-0">
+                        <strong>3. Exploratory ML Nature:</strong>
+                        The K-means clustering (<code>k=3</code>) is an unsupervised grouping mechanism over two numerical metrics. It does not "discover historical importance." Assigning qualitative labels (Hub vs. Connector vs. Peripheral) is an interpretive research act that requires continuous dialogue with classical historical scholarship.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

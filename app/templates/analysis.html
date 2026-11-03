@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="mb-4">
+        <h1 class="h3 fw-bold text-roman-crimson mb-1">Network Connectivity & Centrality Analysis</h1>
+        <p class="text-muted mb-0">
+            Evaluating topological position: Degree Centrality (direct roadway access) versus Betweenness Centrality (intermediary bottleneck control across all travel pairs).
+        </p>
+    </div>
+
+    <!-- Network Global Diagnostics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card bg-white shadow-sm border-0 p-3">
+                <span class="text-muted small text-uppercase fw-semibold">Graph Density</span>
+                <h4 class="fw-bold mb-0 text-dark">{{ diagnostics.density or '—' }}</h4>
+                <span class="text-muted fs-xs">Edge to potential edge ratio</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-white shadow-sm border-0 p-3">
+                <span class="text-muted small text-uppercase fw-semibold">Graph Diameter</span>
+                <h4 class="fw-bold mb-0 text-dark">{{ diagnostics.diameter or '—' }}</h4>
+                <span class="text-muted fs-xs">Max shortest topological steps</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-white shadow-sm border-0 p-3">
+                <span class="text-muted small text-uppercase fw-semibold">Avg Topological Path</span>
+                <h4 class="fw-bold mb-0 text-dark">{{ diagnostics.avg_shortest_path_length or '—' }}</h4>
+                <span class="text-muted fs-xs">Mean steps between city pairs</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-white shadow-sm border-0 p-3">
+                <span class="text-muted small text-uppercase fw-semibold">Avg Path (Metric)</span>
+                <h4 class="fw-bold mb-0 text-dark">{{ diagnostics.avg_shortest_path_length_km or '—' }} km</h4>
+                <span class="text-muted fs-xs">Mean road distance between cities</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Plotly Charts Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Betweenness Centrality (Unweighted Topological Steps)</h5>
+                <p class="small text-muted mb-3">Quantifies the proportion of all shortest paths passing through a city.</p>
+                <div id="bcChart" style="height: 520px;"></div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-white shadow-sm border-0 p-3 h-100">
+                <h5 class="h6 fw-bold text-roman-crimson mb-2">Degree Centrality (Direct Regional Connections)</h5>
+                <p class="small text-muted mb-3">Quantifies the number of immediate direct road links to other Italian cities.</p>
+                <div id="dcChart" style="height: 520px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metric Weighted vs Unweighted Section -->
+    <div class="card bg-white shadow-sm border-0 p-4 mb-4">
+        <h5 class="h5 fw-bold text-roman-crimson mb-2">Comparing Unweighted vs. Distance-Weighted Betweenness</h5>
+        <p class="text-muted small mb-3">
+            Unweighted betweenness assumes travellers minimize the number of intermediate cities visited, whereas distance-weighted betweenness (<code>weight="length_km"</code>) assumes travellers strictly minimize cumulative metric distance along Roman road alignments.
+        </p>
+        <div id="bcWeightedChart" style="height: 480px;"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const bcData = {{ bc_chart|safe }};
+        const dcData = {{ dc_chart|safe }};
+        const bcWData = {{ bc_w_chart|safe }};
+
+        function renderBar(elemId, data, xTitle) {
+            if (!data.labels || data.labels.length === 0) {
+                document.getElementById(elemId).innerHTML = "<div class='text-muted p-5 text-center'><em>No data available. Run the pipeline to populate.</em></div>";
+                return;
+            }
+            // Reverse so top values are at top of horizontal bar
+            const labels = [...data.labels].reverse();
+            const values = [...data.values].reverse();
+            const colours = [...data.colours].reverse();
+
+            const trace = {
+                x: values,
+                y: labels,
+                type: 'bar',
+                orientation: 'h',
+                marker: { color: colours, line: { color: '#333', width: 0.5 } }
+            };
+
+            const layout = {
+                margin: { l: 120, r: 20, t: 10, b: 40 },
+                xaxis: { title: xTitle, automargin: true },
+                yaxis: { automargin: true, tickfont: { size: 10 } },
+                font: { family: 'Inter, sans-serif' }
+            };
+
+            Plotly.newPlot(elemId, [trace], layout, {responsive: true, displayModeBar: false});
+        }
+
+        renderBar('bcChart', bcData, 'Betweenness Score (0–1)');
+        renderBar('dcChart', dcData, 'Degree Centrality Score (0–1)');
+        renderBar('bcWeightedChart', bcWData, 'Distance-Weighted Betweenness Score (0–1)');
+    });
+</script>
+{% endblock %}

@@ -43,3 +43,4 @@ ruff==0.4.9
 # --- Utilities ---
 click==8.1.7
 colorlog==6.8.2
+

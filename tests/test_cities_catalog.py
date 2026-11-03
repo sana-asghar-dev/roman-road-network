@@ -396,3 +396,4 @@ class TestSummary:
         """summary() output must mention Roma."""
         result = summary()
         assert "Roma" in result
+

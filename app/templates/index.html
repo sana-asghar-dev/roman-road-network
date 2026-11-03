@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Header -->
+<div class="hero-banner text-center mb-5">
+    <div class="container py-3">
+        <span class="badge bg-warning text-dark px-3 py-2 text-uppercase mb-3 fw-bold">Digital Humanities Research Project</span>
+        <h1 class="display-5 fw-bold mb-3 text-white">AI-Assisted Analysis of the Roman Road Network</h1>
+        <p class="lead mb-4 text-white-70 mx-auto" style="max-width: 800px;">
+            Identifying and grouping the most connected cities in Roman Italy through spatial network topology, graph theory metrics, and K-means clustering.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('map.map_view') }}" class="btn btn-warning px-4 py-2 fw-semibold">
+                <i class="bi bi-map me-2"></i> Explore Interactive Map
+            </a>
+            <a href="{{ url_for('analysis.analysis') }}" class="btn btn-outline-light px-4 py-2 fw-semibold">
+                <i class="bi bi-bar-chart me-2"></i> View Connectivity Metrics
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    {% if not is_ready %}
+    <div class="alert alert-warning d-flex align-items-center mb-5" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-3 me-3 text-warning"></i>
+        <div>
+            <h5 class="alert-heading mb-1">Analytical Pipeline Pending</h5>
+            <p class="mb-0">
+                The full network datasets have not yet been generated in <code>data/processed/</code>. 
+                Run <code>python scripts/run_pipeline.py</code> to execute GIS snapping, topological reduction, centrality calculations, and K-means clustering.
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Key Metrics Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card card-stat bg-white shadow-sm h-100 p-3 border-start border-4 border-danger">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small text-uppercase fw-bold">Selected Cities</div>
+                        <h2 class="fw-bold mb-0 text-dark">{{ stats.n_cities or 45 }}</h2>
+                        <span class="text-muted fs-xs">Across 11 Augustan Regions</span>
+                    </div>
+                    <div class="bg-danger-subtle p-3 rounded-circle text-danger">
+                        <i class="bi bi-buildings fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-stat bg-white shadow-sm h-100 p-3 border-start border-4 border-warning">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small text-uppercase fw-bold">Direct Road Links</div>
+                        <h2 class="fw-bold mb-0 text-dark">{{ stats.n_road_links or '—' }}</h2>
+                        <span class="text-muted fs-xs">Topological Edges</span>
+                    </div>
+                    <div class="bg-warning-subtle p-3 rounded-circle text-warning">
+                        <i class="bi bi-signpost-split fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-stat bg-white shadow-sm h-100 p-3 border-start border-4 border-info">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small text-uppercase fw-bold">Network Density</div>
+                        <h2 class="fw-bold mb-0 text-dark">{{ stats.density or '—' }}</h2>
+                        <span class="text-muted fs-xs">Graph Connectivity</span>
+                    </div>
+                    <div class="bg-info-subtle p-3 rounded-circle text-info">
+                        <i class="bi bi-diagram-2 fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-stat bg-white shadow-sm h-100 p-3 border-start border-4 border-success">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small text-uppercase fw-bold">ML Clusters</div>
+                        <h2 class="fw-bold mb-0 text-dark">k = 3</h2>
+                        <span class="text-muted fs-xs">K-Means Grouping</span>
+                    </div>
+                    <div class="bg-success-subtle p-3 rounded-circle text-success">
+                        <i class="bi bi-pie-chart fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Research Question & Methodology Summary -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-7">
+            <div class="card bg-white shadow-sm h-100 border-0 p-4">
+                <h3 class="h4 text-roman-crimson mb-3">Core Research Question</h3>
+                <p class="lead fs-6 text-muted">
+                    <em>Which cities in Roman Italy were topologically most central within the imperial terrestrial highway system, and can unsupervised machine learning classify their network roles without subjective bias?</em>
+                </p>
+                <hr>
+                <div class="prose">
+                    <p>
+                        This study integrates archaeological road geometries from the <strong>Itiner-e</strong> project (de Soto et al., 2025) and gazetteer entries from <strong>Pleiades</strong> to construct a 45-node topological graph of Roman Italy. By computing <strong>Degree Centrality</strong> (local road junctions) and <strong>Betweenness Centrality</strong> (bridging bottlenecks across shortest travel corridors), we model the structural skeleton of terrestrial communication and administration.
+                    </p>
+                    <p class="mb-0">
+                        <strong>Digital Humanities Principle:</strong> Network centrality measures the configuration of surviving terrestrial infrastructure in the digitised dataset. It is an exploratory proxy for overland network position, not an automatic synonym for multidimensional historical "greatness."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card bg-white shadow-sm h-100 border-0 p-4">
+                <h3 class="h4 text-roman-crimson mb-3">Key Historical Observations</h3>
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                    <li class="d-flex">
+                        <i class="bi bi-check-circle-fill text-warning me-3 fs-5 flex-shrink-0"></i>
+                        <div>
+                            <strong>Rome as the Dominant Macro-Hub:</strong> High degree and commanding betweenness confirm the classic adage <em>Omnes viae Romam ducunt</em>, radiating viae consular avenues to all peninsular sectors.
+                        </div>
+                    </li>
+                    <li class="d-flex">
+                        <i class="bi bi-check-circle-fill text-warning me-3 fs-5 flex-shrink-0"></i>
+                        <div>
+                            <strong>Cisalpine Crossroads (Mediolanum & Bononia):</strong> Gateways across the Po Valley and the Alpine passes emerge with prominent betweenness, reflecting trans-continental routing.
+                        </div>
+                    </li>
+                    <li class="d-flex">
+                        <i class="bi bi-check-circle-fill text-warning me-3 fs-5 flex-shrink-0"></i>
+                        <div>
+                            <strong>Terrestrial Port Anomaly:</strong> Major maritime hubs like <em>Ostia</em>, <em>Puteoli</em>, and <em>Brundisium</em> show moderate terrestrial centrality, highlighting the limitation of strictly overland graphs that omit sea lanes.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 10 Connected Cities Section -->
+    <div class="card bg-white shadow-sm border-0 mb-5">
+        <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
+            <h4 class="h5 mb-0 text-roman-crimson">Top 10 Most Connected Cities (Ranked by Betweenness)</h4>
+            <a href="{{ url_for('cities.cities') }}" class="btn btn-sm btn-outline-secondary">View All 45 Cities</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-custom-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-center" style="width: 70px;">Rank</th>
+                            <th>Latin Name</th>
+                            <th>Modern Name</th>
+                            <th>Augustan Region</th>
+                            <th class="text-center">Degree (k)</th>
+                            <th class="text-center">Betweenness</th>
+                            <th class="text-center">Distance-Weighted</th>
+                            <th class="text-center">Cluster</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if top10 %}
+                            {% for city in top10 %}
+                            <tr>
+                                <td class="text-center fw-bold text-muted">#{{ loop.index }}</td>
+                                <td class="fw-semibold text-roman-crimson">{{ city.latin_name }}</td>
+                                <td class="text-muted">{{ city.modern_name }}</td>
+                                <td><span class="badge bg-light text-dark border">{{ city.region }}</span></td>
+                                <td class="text-center fw-bold">{{ city.degree }}</td>
+                                <td class="text-center">
+                                    <span class="font-monospace text-primary fw-semibold">{{ "%.4f"|format(city.betweenness_centrality|float) }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="font-monospace text-secondary">{{ "%.4f"|format(city.betweenness_centrality_weighted|float) }}</span>
+                                </td>
+                                <td class="text-center">
+                                    {% if city.cluster_label == 'A' %}
+                                    <span class="badge badge-cluster-a">Cluster A</span>
+                                    {% elif city.cluster_label == 'B' %}
+                                    <span class="badge badge-cluster-b">Cluster B</span>
+                                    {% else %}
+                                    <span class="badge badge-cluster-c">Cluster C</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    <em>No top-10 data generated yet. Run <code>python scripts/run_pipeline.py</code> to produce rankings.</em>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

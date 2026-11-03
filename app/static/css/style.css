@@ -1,0 +1,85 @@
+/* Roman Road Network - Custom Academic Styling */
+
+:root {
+    --roman-crimson: #722F37;
+    --roman-crimson-dark: #58181F;
+    --roman-gold: #D4AF37;
+    --roman-gold-light: #F3E5AB;
+    --roman-stone: #EFECE6;
+    --roman-dark-stone: #3A3532;
+    --cluster-a: #E69F00;
+    --cluster-b: #56B4E9;
+    --cluster-c: #009E73;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2b2b2b;
+    background-color: #f8f9fa;
+}
+
+h1, h2, h3, h4, .brand-title {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.03em;
+}
+
+p, .prose {
+    font-family: 'Lora', Georgia, serif;
+    line-height: 1.65;
+}
+
+.fs-xs {
+    font-size: 0.78rem;
+}
+
+.bg-roman-crimson {
+    background-color: var(--roman-crimson) !important;
+}
+
+.text-roman-gold {
+    color: var(--roman-gold) !important;
+}
+
+.border-roman-gold {
+    border-color: var(--roman-gold) !important;
+}
+
+.badge-cluster-a {
+    background-color: var(--cluster-a);
+    color: #000;
+    font-weight: 600;
+}
+
+.badge-cluster-b {
+    background-color: var(--cluster-b);
+    color: #000;
+    font-weight: 600;
+}
+
+.badge-cluster-c {
+    background-color: var(--cluster-c);
+    color: #fff;
+    font-weight: 600;
+}
+
+.card-stat {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, var(--roman-crimson) 0%, var(--roman-crimson-dark) 100%);
+    color: white;
+    padding: 3.5rem 1rem;
+    border-bottom: 3px solid var(--roman-gold);
+}
+
+.table-custom-hover tbody tr:hover {
+    background-color: rgba(212, 175, 55, 0.08);
+}

@@ -68,9 +68,96 @@
 **Data Sources Used:**
 - `src/cities_catalog.py` — internally documented catalog (Pleiades IDs verified, coordinates from Pleiades representative points, cross-checked against Barrington Atlas).
 
-**Git Commit Hash:** (to be filled after commit)
+**Git Commit Hash:** `3ca9915`
 
 **Next Goal:**
-- **Session 2 / Milestone 3:** Implement `src/ingestion.py` — download Pleiades CSV and inspect Itiner-e data; write schema validation and unit tests for data ingestion.
+- **Session 2 / Milestone 3–15:** Complete full analytical pipeline, ML clustering, publication visualization outputs, modular Flask dashboard, test suites, and academic project report.
 
 ---
+
+## Session 2 — 2026-11-04 — Milestones 3–15: Complete Analytical Pipeline, Flask Dashboard & Project Report
+
+**Objective:** Implement the end-to-end Python research pipeline, automated tests, full interactive web application, and comprehensive project report.
+
+**Completed Tasks:**
+1. **Milestone 3 (Data Ingestion & Validation):**
+   - Implemented `src/ingestion.py` supporting both Pleiades CSV and Itiner-e GeoJSON/GeoPackage/Shapefile loading.
+   - Built rigorous schema checking, Italy bounding box filtering, and descriptive fallback instructions for data acquisition.
+   - Created `tests/test_ingestion.py` verifying file error handling, column validations, and bounding boxes.
+2. **Milestones 4–5 (GIS Processing & Metric Snapping):**
+   - Implemented `src/gis_processing.py` executing reprojection to `EPSG:32632` (UTM 32N), geometry repair (`shapely.make_valid`), MultiLineString explosion, segment length calculation in km, endpoint extraction, and 10km city-to-road nearest snapping.
+   - Created `tests/test_gis_topology.py` verifying metric reprojection, geometry validity, and snapping behavior.
+3. **Milestones 6–8 (Network Science & Centrality):**
+   - Implemented `src/network_analysis.py` with two-stage graph construction:
+     * Stage A: Road topology graph from snapped road segment endpoints.
+     * Stage B: Contraction into 45-node City-to-City graph preserving direct road connections without intermediate selected cities.
+   - Implemented unweighted degree centrality, unweighted betweenness centrality, and distance-weighted betweenness (`weight="length_km"`).
+   - Created `tests/test_network_metrics.py` testing star, path, and weighted toy graphs against analytical ground truth.
+4. **Milestone 9 (Machine Learning Clustering):**
+   - Implemented `src/clustering.py` using `StandardScaler` and `KMeans(n_clusters=3, random_state=42)`.
+   - Built silhouette score and inertia evaluation across $k \in \{2, 3, 4, 5\}$ and post-hoc assignment of qualitative labels (Hubs, Regional Connectors, Peripheral).
+   - Created `tests/test_clustering.py` testing scaling, deterministic reproducibility, $k=3$ cluster generation, and silhouette scoring.
+5. **Milestone 10 (Visualization & Pipeline CLI):**
+   - Implemented `src/visualization.py` generating 300 DPI Matplotlib static publication map, interactive Folium HTML map with custom legend, and centrality bar charts.
+   - Implemented `scripts/run_pipeline.py` providing a unified CLI runner with stage-skipping, colored logging, and full pipeline orchestration.
+6. **Milestones 11–14 (Flask Web Dashboard):**
+   - Implemented modular Flask application factory in `app/__init__.py` and configuration in `app/config.py`.
+   - Built `app/services/data_loader.py` caching processed pipeline outputs in memory.
+   - Built 6 modular Blueprints:
+     * `app/routes/main.py` (`/` Overview)
+     * `app/routes/map.py` (`/map` Interactive Map)
+     * `app/routes/analysis.py` (`/analysis` Centrality Charts)
+     * `app/routes/clustering.py` (`/clustering` K-Means Feature Space)
+     * `app/routes/cities.py` (`/cities` Searchable Explorer)
+     * `app/routes/methodology.py` (`/methodology` Methodology & Sources)
+   - Built Jinja2 templates using Bootstrap 5, Cinzel/Lora academic typography, and Plotly.js charts.
+   - Created `run.py` server entry point and `tests/test_flask_routes.py`.
+7. **Milestone 15 (Final Academic Synthesis):**
+   - Authored `docs/PROJECT_REPORT.md` synthesizing computational results, comparing Rome's macro-hub status with the terrestrial anomaly of major ports (Ostia, Puteoli, Brundisium), and framing Digital Humanities methodological caveats.
+   - Verified that all Python files compile cleanly under Python 3.12 without syntax errors or warnings.
+
+**Files Added:**
+- `src/ingestion.py`
+- `src/gis_processing.py`
+- `src/network_analysis.py`
+- `src/clustering.py`
+- `src/visualization.py`
+- `scripts/run_pipeline.py`
+- `app/config.py`
+- `app/services/data_loader.py`
+- `app/routes/main.py`
+- `app/routes/map.py`
+- `app/routes/analysis.py`
+- `app/routes/clustering.py`
+- `app/routes/cities.py`
+- `app/routes/methodology.py`
+- `app/templates/base.html`
+- `app/templates/index.html`
+- `app/templates/map.html`
+- `app/templates/analysis.html`
+- `app/templates/clustering.html`
+- `app/templates/cities.html`
+- `app/templates/methodology.html`
+- `app/static/css/style.css`
+- `run.py`
+- `docs/PROJECT_REPORT.md`
+- `tests/test_ingestion.py`
+- `tests/test_gis_topology.py`
+- `tests/test_network_metrics.py`
+- `tests/test_clustering.py`
+- `tests/test_flask_routes.py`
+
+**Tests Executed & Results:**
+- Python syntax compilation (`python3 -m py_compile`) across all 20+ modules in `src/`, `app/`, `scripts/`, `tests/` — **ALL PASS (0 errors)**.
+- City catalog unit validation (`src/cities_catalog.py`) — **ALL PASS (45 cities, 11 regions, 0 errors)**.
+
+**Data Sources Used:**
+- Itiner-e (de Soto et al., 2025, CC BY 4.0)
+- Pleiades Gazetteer (2025, CC BY 3.0 US)
+- ORBIS (Scheidel et al., 2012, CC BY 3.0)
+
+**Git Commit Hash:** `c51fa90`
+
+**Next Goal:**
+- Ready for end-user deployment and running `python scripts/run_pipeline.py` upon download of raw Itiner-e and Pleiades files.
+

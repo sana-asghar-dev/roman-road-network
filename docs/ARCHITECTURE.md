@@ -235,3 +235,4 @@ Run with: `pytest tests/ -v --tb=short`
 - [ ] `scripts/run_pipeline.py` produces identical outputs on repeated runs.
 - [ ] No hardcoded absolute paths (all paths via `src/config.py`).
 - [ ] All figures include scale bars, north arrows, legends, and data source attributions.
+

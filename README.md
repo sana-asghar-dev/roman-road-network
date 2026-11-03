@@ -150,3 +150,4 @@ ruff check src/ app/ scripts/ tests/
 
 **Code:** MIT Licence — see `LICENSE` file.  
 **Data analysis outputs:** CC BY 4.0 — must attribute Itiner-e and Pleiades datasets.
+

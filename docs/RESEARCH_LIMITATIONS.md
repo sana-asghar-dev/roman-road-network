@@ -88,3 +88,4 @@ There is no single agreed-upon ranking of Roman Italian cities by "importance." 
 - Scheidel, W., Meeks, E., & Weiland, J. (2012). ORBIS: The Stanford geospatial network model of the Roman world. Stanford University. https://orbis.stanford.edu/
 - de Soto, P. et al. (2025). Itiner-e: A high-resolution dataset of roads of the Roman Empire. *Scientific Data*. https://doi.org/10.1038/s41597-025-06140-z
 - Pažout, A. et al. (2026). Network science reveals the structure and lasting impact of the Roman road system. *Nature Communications*, 17, 9551.
+
