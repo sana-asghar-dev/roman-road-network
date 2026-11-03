@@ -570,3 +570,4 @@ print(f"  - {folium_path}")
 print(f"Top 5 Cities by Betweenness Centrality:")
 for r in city_rows[:5]:
     print(f"  #{r['betweenness_rank']} {r['latin_name']} ({r['modern_name']}) - BC: {r['betweenness_centrality']:.4f}, Degree: {r['degree']}, Cluster: {r['cluster_label']}")
+

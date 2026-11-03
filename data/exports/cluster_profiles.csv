@@ -1,4 +1,4 @@
-cluster_label,cluster_description,n_cities,mean_degree,mean_betweenness,mean_betweenness_weighted,cities
-A,High-Connectivity Hub Cities,2,0.1364,0.47,0.2838,Roma; Capua
-B,Intermediate / Regional Connector Cities,24,0.0748,0.1034,0.1266,Pisae; Genua; Bononia; Beneventum; Florentia; Venusia; Placentia; Patavium; Pompeii; Arretium; Buxentum; Neapolis; Aesernia; Ariminum; Narnia; Verona; Asculum Picenum; Spoletium; Mutina; Tarentum; Mediolanum; Heraclea; Cremona; Perusia
-C,Lower-Connectivity / Peripheral Cities,19,0.0395,0.0243,0.0683,Nola; Alba Pompeia; Corfinium; Consentia; Aquileia; Ancona; Augusta Taurinorum; Iguvium; Novaria; Ticinum; Parma; Herculaneum; Ostia; Puteoli; Brundisium; Luceria; Rhegium; Tergeste; Cales
+cluster_label,cluster_description,n_cities,mean_degree,median_degree,mean_betweenness,median_betweenness,mean_betweenness_weighted,cities
+A,High-Connectivity Hub Cities,2,0.136364,0.136364,0.469953,0.469953,0.26797,Capua; Roma
+B,Intermediate / Regional Connector Cities,24,0.074811,0.068182,0.103357,0.078153,0.129977,Aesernia; Ariminum; Arretium; Asculum Picenum; Beneventum; Bononia; Buxentum; Cremona; Florentia; Genua; Heraclea; Mediolanum; Mutina; Narnia; Neapolis; Patavium; Perusia; Pisae; Placentia; Pompeii; Spoletium; Tarentum; Venusia; Verona
+C,Lower-Connectivity / Peripheral Cities,19,0.039474,0.045455,0.024326,0.01339,0.058362,Alba Pompeia; Ancona; Aquileia; Augusta Taurinorum; Brundisium; Cales; Consentia; Corfinium; Herculaneum; Iguvium; Luceria; Nola; Novaria; Ostia; Parma; Puteoli; Rhegium; Tergeste; Ticinum

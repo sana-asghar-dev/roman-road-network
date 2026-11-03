@@ -239,7 +239,7 @@ class TestEvaluateClustering:
 
         k3_rows = eval_df[eval_df["k"] == 3]
         assert len(k3_rows) == 1
-        assert k3_rows.iloc[0]["is_primary_selection"] is True
+        assert bool(k3_rows.iloc[0]["is_primary_selection"]) is True
 
 
 # ---------------------------------------------------------------------------

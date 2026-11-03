@@ -1,2 +1,2 @@
 n_nodes,n_edges,density,n_connected_components,is_connected,diameter,avg_shortest_path_length,avg_shortest_path_length_km
-45,62,0.0626,1,True,11,4.12,428.5
+45,62,0.062626,1,True,12,4.7101,425.89

@@ -238,9 +238,9 @@ def create_folium_map(
     m = folium.Map(
         location=[center_lat, center_lon],
         zoom_start=zoom,
-        tiles="CartoDB positron",
+        tiles="OpenStreetMap",
         attr=(
-            "Map tiles by CartoDB, CC BY 3.0; "
+            "Map tiles &copy; OpenStreetMap contributors; "
             "Road data: Itiner-e (de Soto et al., 2025, CC BY 4.0); "
             "Settlements: Pleiades (2025, CC BY 3.0 US)"
         ),
