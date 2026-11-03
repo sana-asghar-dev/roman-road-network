@@ -156,7 +156,7 @@
 - Pleiades Gazetteer (2025, CC BY 3.0 US)
 - ORBIS (Scheidel et al., 2012, CC BY 3.0)
 
-**Git Commit Hash:** `c51fa90`
+**Git Commit Hash:** `ee763c0`
 
 **Next Goal:**
 - Ready for end-user deployment and running `python scripts/run_pipeline.py` upon download of raw Itiner-e and Pleiades files.
