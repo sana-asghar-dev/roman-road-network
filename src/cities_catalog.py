@@ -49,9 +49,10 @@ Each city is a dict with:
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import pandas as pd
+if TYPE_CHECKING:
+    import pandas as pd
 
 logger = logging.getLogger(__name__)
 
@@ -745,7 +746,7 @@ def validate_catalog() -> list[str]:
     return errors
 
 
-def get_cities_dataframe() -> pd.DataFrame:
+def get_cities_dataframe() -> "pd.DataFrame":
     """
     Return the catalog as a tidy pandas DataFrame with canonical column order.
 
@@ -754,6 +755,8 @@ def get_cities_dataframe() -> pd.DataFrame:
     pd.DataFrame
         One row per city; columns ordered for downstream pipeline consumption.
     """
+    import pandas as pd
+
     df = pd.DataFrame(CITIES)
     df = df[
         [

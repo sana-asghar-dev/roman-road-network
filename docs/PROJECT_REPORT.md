@@ -82,3 +82,4 @@ The software adheres to strict academic software engineering standards:
 The computational analysis corroborates ancient historical reality while highlighting the strict boundaries of digital models. The Roman road network of Italy was structured to concentrate administrative and military control in Rome while channeling northern trans-Alpine commerce through Cisalpine hubs like Mediolanum and Bononia. 
 
 However, computational network analysis must never be divorced from contextual historical critique. When interpreted alongside maritime trade realities, the computational "under-performance" of ports like Ostia and Brundisium becomes a profound historical lesson in the multimodal nature of ancient transport.
+

@@ -1,0 +1,4 @@
+cluster_label,cluster_description,n_cities,mean_degree,mean_betweenness,mean_betweenness_weighted,cities
+A,High-Connectivity Hub Cities,2,0.1364,0.47,0.2838,Roma; Capua
+B,Intermediate / Regional Connector Cities,24,0.0748,0.1034,0.1266,Pisae; Genua; Bononia; Beneventum; Florentia; Venusia; Placentia; Patavium; Pompeii; Arretium; Buxentum; Neapolis; Aesernia; Ariminum; Narnia; Verona; Asculum Picenum; Spoletium; Mutina; Tarentum; Mediolanum; Heraclea; Cremona; Perusia
+C,Lower-Connectivity / Peripheral Cities,19,0.0395,0.0243,0.0683,Nola; Alba Pompeia; Corfinium; Consentia; Aquileia; Ancona; Augusta Taurinorum; Iguvium; Novaria; Ticinum; Parma; Herculaneum; Ostia; Puteoli; Brundisium; Luceria; Rhegium; Tergeste; Cales

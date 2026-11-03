@@ -64,6 +64,7 @@ data/raw/*.csv
 !data/processed/*.csv
 !data/exports/*.csv
 !data/exports/*.md
+!data/exports/*.geojson
 
 # Folium maps (generated - large HTML)
 data/exports/roman_roads_interactive.html

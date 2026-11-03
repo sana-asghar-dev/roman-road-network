@@ -1,0 +1,1265 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.4869,
+          41.8905
+        ]
+      },
+      "properties": {
+        "pleiades_id": 423025,
+        "latin_name": "Roma",
+        "modern_name": "Roma (Rome)",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 6,
+        "degree_centrality": 0.136364,
+        "betweenness_centrality": 0.484535,
+        "betweenness_centrality_weighted": 0.214588,
+        "cluster_id": 2,
+        "cluster_label": "A",
+        "cluster_description": "High-Connectivity Hub Cities",
+        "notes": "Capital of the Roman Empire; supreme hub of all Italian road networks. Origin point of the Milliarium Aureum (Golden Milestone).",
+        "betweenness_rank": 1,
+        "degree_rank": 1,
+        "betweenness_weighted_rank": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.2569,
+          41.0853
+        ]
+      },
+      "properties": {
+        "pleiades_id": 432754,
+        "latin_name": "Capua",
+        "modern_name": "Santa Maria Capua Vetere",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 6,
+        "degree_centrality": 0.136364,
+        "betweenness_centrality": 0.455371,
+        "betweenness_centrality_weighted": 0.353066,
+        "cluster_id": 2,
+        "cluster_label": "A",
+        "cluster_description": "High-Connectivity Hub Cities",
+        "notes": "Most important city of Campania; major junction on the Via Appia and Via Latina; key military and commercial hub.",
+        "betweenness_rank": 2,
+        "degree_rank": 2,
+        "betweenness_weighted_rank": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.3952,
+          43.7157
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413305,
+        "latin_name": "Pisae",
+        "modern_name": "Pisa",
+        "region": "Regio VII",
+        "region_label": "Etruria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.3146,
+        "betweenness_centrality_weighted": 0.084567,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Coastal Etruscan and Roman city; important harbour at the Arno mouth on the Via Aurelia corridor.",
+        "betweenness_rank": 3,
+        "degree_rank": 10,
+        "betweenness_weighted_rank": 21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.9463,
+          44.4073
+        ]
+      },
+      "properties": {
+        "pleiades_id": 157812,
+        "latin_name": "Genua",
+        "modern_name": "Genova (Genoa)",
+        "region": "Regio IX",
+        "region_label": "Liguria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.226361,
+        "betweenness_centrality_weighted": 0.075053,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Major Ligurian port; junction of coastal Via Aurelia and interior routes over the Apennines toward Placentia (Via Postumia).",
+        "betweenness_rank": 4,
+        "degree_rank": 11,
+        "betweenness_weighted_rank": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.3426,
+          44.4938
+        ]
+      },
+      "properties": {
+        "pleiades_id": 109281,
+        "latin_name": "Bononia",
+        "modern_name": "Bologna",
+        "region": "Regio VIII",
+        "region_label": "Aemilia",
+        "degree": 4,
+        "degree_centrality": 0.090909,
+        "betweenness_centrality": 0.224168,
+        "betweenness_centrality_weighted": 0.362579,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Major junction on the Via Aemilia; principal road city of Cisalpine Gaul crossing the Apennines toward Etruria.",
+        "betweenness_rank": 5,
+        "degree_rank": 3,
+        "betweenness_weighted_rank": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.7824,
+          41.1297
+        ]
+      },
+      "properties": {
+        "pleiades_id": 432721,
+        "latin_name": "Beneventum",
+        "modern_name": "Benevento",
+        "region": "Regio IV",
+        "region_label": "Samnium",
+        "degree": 4,
+        "degree_centrality": 0.090909,
+        "betweenness_centrality": 0.185624,
+        "betweenness_centrality_weighted": 0.164905,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Critical road junction: meeting point of Via Appia, Via Traiana, and Via Latina. Major Samnite and Roman colony.",
+        "betweenness_rank": 6,
+        "degree_rank": 4,
+        "betweenness_weighted_rank": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.2558,
+          43.7696
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413179,
+        "latin_name": "Florentia",
+        "modern_name": "Firenze (Florence)",
+        "region": "Regio VII",
+        "region_label": "Etruria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.172345,
+        "betweenness_centrality_weighted": 0.11945,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Roman colony at a key Arno river crossing; road junction connecting Via Cassia and Via Flaminia corridors.",
+        "betweenness_rank": 7,
+        "degree_rank": 12,
+        "betweenness_weighted_rank": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5296,
+          40.9267
+        ]
+      },
+      "properties": {
+        "pleiades_id": 432860,
+        "latin_name": "Nola",
+        "modern_name": "Nola",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.125687,
+        "betweenness_centrality_weighted": 0.153277,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Ancient Oscan and Roman colony; important road junction east of Neapolis linking Campania to Apulia.",
+        "betweenness_rank": 8,
+        "degree_rank": 27,
+        "betweenness_weighted_rank": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.8143,
+          40.9633
+        ]
+      },
+      "properties": {
+        "pleiades_id": 442668,
+        "latin_name": "Venusia",
+        "modern_name": "Venosa",
+        "region": "Regio II",
+        "region_label": "Apulia et Calabria",
+        "degree": 4,
+        "degree_centrality": 0.090909,
+        "betweenness_centrality": 0.124841,
+        "betweenness_centrality_weighted": 0.091966,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony on Via Appia; strategic crossroads between Apulia and Lucania. Birthplace of Horace.",
+        "betweenness_rank": 9,
+        "degree_rank": 5,
+        "betweenness_weighted_rank": 19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.6938,
+          45.0527
+        ]
+      },
+      "properties": {
+        "pleiades_id": 109448,
+        "latin_name": "Placentia",
+        "modern_name": "Piacenza",
+        "region": "Regio VIII",
+        "region_label": "Aemilia",
+        "degree": 4,
+        "degree_centrality": 0.090909,
+        "betweenness_centrality": 0.122044,
+        "betweenness_centrality_weighted": 0.173362,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony at the terminus of the Via Aemilia on the Po; major junction connecting to Mediolanum, Genua, and Cremona.",
+        "betweenness_rank": 10,
+        "degree_rank": 6,
+        "betweenness_weighted_rank": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.8768,
+          45.4064
+        ]
+      },
+      "properties": {
+        "pleiades_id": 187432,
+        "latin_name": "Patavium",
+        "modern_name": "Padova (Padua)",
+        "region": "Regio X",
+        "region_label": "Venetia et Histria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.119598,
+        "betweenness_centrality_weighted": 0.088795,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Wealthy Venetian city on the Via Postumia; one of the most prosperous cities in Roman Italy.",
+        "betweenness_rank": 11,
+        "degree_rank": 13,
+        "betweenness_weighted_rank": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4877,
+          40.7509
+        ]
+      },
+      "properties": {
+        "pleiades_id": 432949,
+        "latin_name": "Pompeii",
+        "modern_name": "Pompei",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.111945,
+        "betweenness_centrality_weighted": 0.145877,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Prosperous Roman town destroyed 79 CE; well-documented road connections along the Campanian coastal route.",
+        "betweenness_rank": 12,
+        "degree_rank": 14,
+        "betweenness_weighted_rank": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.8825,
+          43.4636
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413215,
+        "latin_name": "Arretium",
+        "modern_name": "Arezzo",
+        "region": "Regio VII",
+        "region_label": "Etruria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.101794,
+        "betweenness_centrality_weighted": 0.118393,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Major Etruscan and Roman city; junction on the Via Cassia with roads east to Umbrrian towns. Important ceramic production centre.",
+        "betweenness_rank": 13,
+        "degree_rank": 15,
+        "betweenness_weighted_rank": 17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.4874,
+          40.0456
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413066,
+        "latin_name": "Buxentum",
+        "modern_name": "Policastro Bussentino",
+        "region": "Regio III",
+        "region_label": "Lucania et Bruttii",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.100423,
+        "betweenness_centrality_weighted": 0.117336,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony on the Tyrrhenian coast of Lucania; road node on the coastal route between Campania and Bruttium.",
+        "betweenness_rank": 14,
+        "degree_rank": 16,
+        "betweenness_weighted_rank": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.2549,
+          40.84
+        ]
+      },
+      "properties": {
+        "pleiades_id": 432744,
+        "latin_name": "Neapolis",
+        "modern_name": "Napoli (Naples)",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.080867,
+        "betweenness_centrality_weighted": 0.081395,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Largest Greek-founded city in Campania; important cultural and commercial centre. Connected to Capua and Puteoli by road.",
+        "betweenness_rank": 15,
+        "degree_rank": 17,
+        "betweenness_weighted_rank": 22
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.234,
+          41.5943
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413122,
+        "latin_name": "Aesernia",
+        "modern_name": "Isernia",
+        "region": "Regio IV",
+        "region_label": "Samnium",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.07544,
+        "betweenness_centrality_weighted": 0.270613,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony in Samnium; important strategic garrison point controlling interior Apennine routes.",
+        "betweenness_rank": 16,
+        "degree_rank": 18,
+        "betweenness_weighted_rank": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.5674,
+          44.0598
+        ]
+      },
+      "properties": {
+        "pleiades_id": 109373,
+        "latin_name": "Ariminum",
+        "modern_name": "Rimini",
+        "region": "Regio VIII",
+        "region_label": "Aemilia",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.071714,
+        "betweenness_centrality_weighted": 0.273784,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony at the junction of Via Flaminia (from Rome) and Via Aemilia (north-west); strategic road node on the Adriatic.",
+        "betweenness_rank": 17,
+        "degree_rank": 19,
+        "betweenness_weighted_rank": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.5217,
+          42.5177
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413288,
+        "latin_name": "Narnia",
+        "modern_name": "Narni",
+        "region": "Regio VI",
+        "region_label": "Umbria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.066596,
+        "betweenness_centrality_weighted": 0.052854,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony on the Via Flaminia immediately north of Rome; first major stop on the road north.",
+        "betweenness_rank": 18,
+        "degree_rank": 20,
+        "betweenness_weighted_rank": 27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.993,
+          45.4386
+        ]
+      },
+      "properties": {
+        "pleiades_id": 187543,
+        "latin_name": "Verona",
+        "modern_name": "Verona",
+        "region": "Regio X",
+        "region_label": "Venetia et Histria",
+        "degree": 4,
+        "degree_centrality": 0.090909,
+        "betweenness_centrality": 0.064623,
+        "betweenness_centrality_weighted": 0.02537,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Major road junction on the Adige; connecting Via Postumia with routes north through the Brenner Pass toward Raetia.",
+        "betweenness_rank": 19,
+        "degree_rank": 7,
+        "betweenness_weighted_rank": 33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.5791,
+          42.8535
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413036,
+        "latin_name": "Asculum Picenum",
+        "modern_name": "Ascoli Piceno",
+        "region": "Regio V",
+        "region_label": "Picenum",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.062177,
+        "betweenness_centrality_weighted": 0.295983,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Principal city of Picenum; road junction on routes connecting the Adriatic coast to the Apennine interior.",
+        "betweenness_rank": 20,
+        "degree_rank": 21,
+        "betweenness_weighted_rank": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.0361,
+          44.6985
+        ]
+      },
+      "properties": {
+        "pleiades_id": 157983,
+        "latin_name": "Alba Pompeia",
+        "modern_name": "Alba",
+        "region": "Regio IX",
+        "region_label": "Liguria",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.058774,
+        "betweenness_centrality_weighted": 0.031712,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Ligurian Roman colony; road junction in the Tanaro valley connecting the Po plain with Alpine routes.",
+        "betweenness_rank": 21,
+        "degree_rank": 28,
+        "betweenness_weighted_rank": 32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.8414,
+          42.1216
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413063,
+        "latin_name": "Corfinium",
+        "modern_name": "Corfinio",
+        "region": "Regio IV",
+        "region_label": "Samnium",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.05601,
+        "betweenness_centrality_weighted": 0.280127,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Capital of the Italian allies during the Social War (91\u201387 BCE); interior road junction in the central Apennines. Pleiades ID: 413063.",
+        "betweenness_rank": 22,
+        "degree_rank": 29,
+        "betweenness_weighted_rank": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.7376,
+          42.7342
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413389,
+        "latin_name": "Spoletium",
+        "modern_name": "Spoleto",
+        "region": "Regio VI",
+        "region_label": "Umbria",
+        "degree": 4,
+        "degree_centrality": 0.090909,
+        "betweenness_centrality": 0.054076,
+        "betweenness_centrality_weighted": 0.06871,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Key colony on the Via Flaminia between Rome and Ariminum. Important military road junction controlling the Apennine pass.",
+        "betweenness_rank": 23,
+        "degree_rank": 8,
+        "betweenness_weighted_rank": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9255,
+          44.6462
+        ]
+      },
+      "properties": {
+        "pleiades_id": 109399,
+        "latin_name": "Mutina",
+        "modern_name": "Modena",
+        "region": "Regio VIII",
+        "region_label": "Aemilia",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.052738,
+        "betweenness_centrality_weighted": 0.238901,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony on the Via Aemilia; key road centre in the Po plain between Bononia and Placentia.",
+        "betweenness_rank": 24,
+        "degree_rank": 22,
+        "betweenness_weighted_rank": 8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.2291,
+          40.4761
+        ]
+      },
+      "properties": {
+        "pleiades_id": 442648,
+        "latin_name": "Tarentum",
+        "modern_name": "Taranto",
+        "region": "Regio II",
+        "region_label": "Apulia et Calabria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.045455,
+        "betweenness_centrality_weighted": 0.045455,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Major Greek colony turned Roman municipium; important harbour on the Gulf of Taranto. Junction of routes through southern Italy.",
+        "betweenness_rank": 25,
+        "degree_rank": 23,
+        "betweenness_weighted_rank": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.2595,
+          39.2981
+        ]
+      },
+      "properties": {
+        "pleiades_id": 452288,
+        "latin_name": "Consentia",
+        "modern_name": "Cosenza",
+        "region": "Regio III",
+        "region_label": "Lucania et Bruttii",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.045455,
+        "betweenness_centrality_weighted": 0.045455,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Chief Bruttian city; important road junction on the Via Popilia through the toe of Italy toward Rhegium.",
+        "betweenness_rank": 26,
+        "degree_rank": 30,
+        "betweenness_weighted_rank": 30
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.3694,
+          45.7695
+        ]
+      },
+      "properties": {
+        "pleiades_id": 187290,
+        "latin_name": "Aquileia",
+        "modern_name": "Aquileia",
+        "region": "Regio X",
+        "region_label": "Venetia et Histria",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.045455,
+        "betweenness_centrality_weighted": 0.045455,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Critical northeastern gateway of Italy; major road hub connecting Italy to the Balkans, Danube frontier, and the Amber Road.",
+        "betweenness_rank": 27,
+        "degree_rank": 31,
+        "betweenness_weighted_rank": 31
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.1895,
+          45.4642
+        ]
+      },
+      "properties": {
+        "pleiades_id": 138398,
+        "latin_name": "Mediolanum",
+        "modern_name": "Milano (Milan)",
+        "region": "Regio XI",
+        "region_label": "Transpadana",
+        "degree": 4,
+        "degree_centrality": 0.090909,
+        "betweenness_centrality": 0.038125,
+        "betweenness_centrality_weighted": 0.056025,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Capital of Transpadana; supreme road hub of northern Italy connecting routes to all Alpine passes and major Po plain cities. Later imperial capital of the West.",
+        "betweenness_rank": 28,
+        "degree_rank": 9,
+        "betweenness_weighted_rank": 26
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.5177,
+          43.6206
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413011,
+        "latin_name": "Ancona",
+        "modern_name": "Ancona",
+        "region": "Regio V",
+        "region_label": "Picenum",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.036983,
+        "betweenness_centrality_weighted": 0.248414,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Major Adriatic port; northern terminus of the Via Flaminia. Junction linking Adriatic coastal traffic to interior.",
+        "betweenness_rank": 29,
+        "degree_rank": 32,
+        "betweenness_weighted_rank": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.6739,
+          40.2053
+        ]
+      },
+      "properties": {
+        "pleiades_id": 442611,
+        "latin_name": "Heraclea",
+        "modern_name": "Policoro",
+        "region": "Regio III",
+        "region_label": "Lucania et Bruttii",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.030233,
+        "betweenness_centrality_weighted": 0.020085,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Greek and Lucanian city on the Ionian coast; junction linking coastal Lucanian route with interior roads.",
+        "betweenness_rank": 30,
+        "degree_rank": 24,
+        "betweenness_weighted_rank": 34
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.6869,
+          45.0703
+        ]
+      },
+      "properties": {
+        "pleiades_id": 138439,
+        "latin_name": "Augusta Taurinorum",
+        "modern_name": "Torino (Turin)",
+        "region": "Regio XI",
+        "region_label": "Transpadana",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.029175,
+        "betweenness_centrality_weighted": 0.005285,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Roman colony at the foot of the Alps; road junction controlling Mont Cenis and Little St. Bernard passes into Gaul.",
+        "betweenness_rank": 31,
+        "degree_rank": 33,
+        "betweenness_weighted_rank": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.0229,
+          45.1325
+        ]
+      },
+      "properties": {
+        "pleiades_id": 187342,
+        "latin_name": "Cremona",
+        "modern_name": "Cremona",
+        "region": "Regio X",
+        "region_label": "Venetia et Histria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.026273,
+        "betweenness_centrality_weighted": 0.016913,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Latin colony on the Po; road junction on Via Postumia linking Genua to Aquileia through the Po plain.",
+        "betweenness_rank": 32,
+        "degree_rank": 25,
+        "betweenness_weighted_rank": 36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.5751,
+          43.3508
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413222,
+        "latin_name": "Iguvium",
+        "modern_name": "Gubbio",
+        "region": "Regio VI",
+        "region_label": "Umbria",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.017871,
+        "betweenness_centrality_weighted": 0.01797,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Important Umbrian city; road junction connecting the Via Flaminia to secondary routes through northern Umbria.",
+        "betweenness_rank": 33,
+        "degree_rank": 34,
+        "betweenness_weighted_rank": 35
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.6196,
+          45.4463
+        ]
+      },
+      "properties": {
+        "pleiades_id": 138514,
+        "latin_name": "Novaria",
+        "modern_name": "Novara",
+        "region": "Regio XI",
+        "region_label": "Transpadana",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.013742,
+        "betweenness_centrality_weighted": 0.016913,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Road junction between Mediolanum and Augusta Taurinorum; controlling western Transpadana.",
+        "betweenness_rank": 34,
+        "degree_rank": 35,
+        "betweenness_weighted_rank": 37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.158,
+          45.1847
+        ]
+      },
+      "properties": {
+        "pleiades_id": 138463,
+        "latin_name": "Ticinum",
+        "modern_name": "Pavia",
+        "region": "Regio XI",
+        "region_label": "Transpadana",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.01339,
+        "betweenness_centrality_weighted": 0.079281,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Road junction on the Ticino river; connecting Mediolanum with Placentia and routes south across the Apennines.",
+        "betweenness_rank": 35,
+        "degree_rank": 36,
+        "betweenness_weighted_rank": 23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.3267,
+          44.8015
+        ]
+      },
+      "properties": {
+        "pleiades_id": 109427,
+        "latin_name": "Parma",
+        "modern_name": "Parma",
+        "region": "Regio VIII",
+        "region_label": "Aemilia",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.01013,
+        "betweenness_centrality_weighted": 0.17759,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Latin colony on the Via Aemilia; important road and commercial node in the Po plain.",
+        "betweenness_rank": 36,
+        "degree_rank": 37,
+        "betweenness_weighted_rank": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.3483,
+          40.806
+        ]
+      },
+      "properties": {
+        "pleiades_id": 432808,
+        "latin_name": "Herculaneum",
+        "modern_name": "Ercolano",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.009514,
+        "betweenness_centrality_weighted": 0.016913,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Prosperous Campanian coastal town; destroyed 79 CE (Vesuvius). Included as representative Campanian road-network node.",
+        "betweenness_rank": 37,
+        "degree_rank": 38,
+        "betweenness_weighted_rank": 38
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.3883,
+          43.1122
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413294,
+        "latin_name": "Perusia",
+        "modern_name": "Perugia",
+        "region": "Regio VII",
+        "region_label": "Etruria",
+        "degree": 3,
+        "degree_centrality": 0.068182,
+        "betweenness_centrality": 0.008515,
+        "betweenness_centrality_weighted": 0.05074,
+        "cluster_id": 1,
+        "cluster_label": "B",
+        "cluster_description": "Intermediate / Regional Connector Cities",
+        "notes": "Major Etruscan city and Roman municipium; road junction linking Etruria to Umbria across the Tiber valley.",
+        "betweenness_rank": 38,
+        "degree_rank": 26,
+        "betweenness_weighted_rank": 28
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.2898,
+          41.7568
+        ]
+      },
+      "properties": {
+        "pleiades_id": 422995,
+        "latin_name": "Ostia",
+        "modern_name": "Ostia Antica",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 1,
+        "degree_centrality": 0.022727,
+        "betweenness_centrality": 0.0,
+        "betweenness_centrality_weighted": 0.0,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Principal harbour of Rome at the Tiber mouth; key node for maritime-to-terrestrial traffic transfer. Via Ostiensis terminus.",
+        "betweenness_rank": 39,
+        "degree_rank": 41,
+        "betweenness_weighted_rank": 41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.1274,
+          40.8261
+        ]
+      },
+      "properties": {
+        "pleiades_id": 432975,
+        "latin_name": "Puteoli",
+        "modern_name": "Pozzuoli",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 1,
+        "degree_centrality": 0.022727,
+        "betweenness_centrality": 0.0,
+        "betweenness_centrality_weighted": 0.0,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Major port on the Bay of Naples; chief harbour for eastern Mediterranean trade until Ostia expanded under Claudius.",
+        "betweenness_rank": 40,
+        "degree_rank": 42,
+        "betweenness_weighted_rank": 42
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.9457,
+          40.6328
+        ]
+      },
+      "properties": {
+        "pleiades_id": 442582,
+        "latin_name": "Brundisium",
+        "modern_name": "Brindisi",
+        "region": "Regio II",
+        "region_label": "Apulia et Calabria",
+        "degree": 1,
+        "degree_centrality": 0.022727,
+        "betweenness_centrality": 0.0,
+        "betweenness_centrality_weighted": 0.0,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Terminus of the Via Appia and Via Traiana; primary embarkation point for Greece and the Eastern Mediterranean. Key strategic port.",
+        "betweenness_rank": 41,
+        "degree_rank": 43,
+        "betweenness_weighted_rank": 43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.3377,
+          41.5063
+        ]
+      },
+      "properties": {
+        "pleiades_id": 442625,
+        "latin_name": "Luceria",
+        "modern_name": "Lucera",
+        "region": "Regio II",
+        "region_label": "Apulia et Calabria",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.0,
+        "betweenness_centrality_weighted": 0.0,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Important Latin colony in northern Apulia; road junction on routes through the Apennine passes toward the Adriatic.",
+        "betweenness_rank": 42,
+        "degree_rank": 39,
+        "betweenness_weighted_rank": 40
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.644,
+          38.1106
+        ]
+      },
+      "properties": {
+        "pleiades_id": 452310,
+        "latin_name": "Rhegium",
+        "modern_name": "Reggio Calabria",
+        "region": "Regio III",
+        "region_label": "Lucania et Bruttii",
+        "degree": 1,
+        "degree_centrality": 0.022727,
+        "betweenness_centrality": 0.0,
+        "betweenness_centrality_weighted": 0.0,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Greek colony at the tip of Italy; southern terminus of the Via Popilia; embarkation point for Sicily. Extreme southern road endpoint.",
+        "betweenness_rank": 43,
+        "degree_rank": 44,
+        "betweenness_weighted_rank": 44
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.7766,
+          45.6495
+        ]
+      },
+      "properties": {
+        "pleiades_id": 187488,
+        "latin_name": "Tergeste",
+        "modern_name": "Trieste",
+        "region": "Regio X",
+        "region_label": "Venetia et Histria",
+        "degree": 1,
+        "degree_centrality": 0.022727,
+        "betweenness_centrality": 0.0,
+        "betweenness_centrality_weighted": 0.0,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Important Adriatic port and road junction near Aquileia; gateway to Histria and the Dalmatian coast.",
+        "betweenness_rank": 44,
+        "degree_rank": 45,
+        "betweenness_weighted_rank": 45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.0677,
+          41.2014
+        ]
+      },
+      "properties": {
+        "pleiades_id": 413148,
+        "latin_name": "Cales",
+        "modern_name": "Calvi Risorta",
+        "region": "Regio I",
+        "region_label": "Latium et Campania",
+        "degree": 2,
+        "degree_centrality": 0.045455,
+        "betweenness_centrality": 0.0,
+        "betweenness_centrality_weighted": 0.179704,
+        "cluster_id": 0,
+        "cluster_label": "C",
+        "cluster_description": "Lower-Connectivity / Peripheral Cities",
+        "notes": "Important Latin colony on the Via Latina corridor between Rome and Capua; wine-producing region.",
+        "betweenness_rank": 45,
+        "degree_rank": 40,
+        "betweenness_weighted_rank": 10
+      }
+    }
+  ]
+}

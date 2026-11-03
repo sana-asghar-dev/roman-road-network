@@ -83,3 +83,4 @@ class TestFlaskRoutes:
         html = response.data.decode("utf-8")
         assert "Itiner-e" in html
         assert "Pleiades" in html
+

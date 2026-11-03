@@ -62,12 +62,37 @@ class DataLoader:
 
     @classmethod
     def _load_csv(cls, path: Path):
+        if not path.exists():
+            return None
         try:
             import pandas as pd
-            if not path.exists():
-                return None
             df = pd.read_csv(path)
             return df.to_dict(orient="records")
+        except ImportError:
+            # Fallback to stdlib csv module if pandas is not installed
+            import csv
+            try:
+                with open(path, mode="r", encoding="utf-8") as f:
+                    reader = csv.DictReader(f)
+                    records = []
+                    for row in reader:
+                        converted = {}
+                        for k, v in row.items():
+                            if v is None or v == "":
+                                converted[k] = None
+                            else:
+                                try:
+                                    if "." in v or "e" in v.lower():
+                                        converted[k] = float(v)
+                                    else:
+                                        converted[k] = int(v)
+                                except ValueError:
+                                    converted[k] = v
+                        records.append(converted)
+                    return records
+            except Exception as e:
+                logger.warning("Could not load CSV %s via stdlib csv: %s", path, e)
+                return None
         except Exception as e:
             logger.warning("Could not load CSV %s: %s", path, e)
             return None
