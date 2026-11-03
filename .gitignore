@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Virtual environment
+roman_roads_env/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Distribution / packaging
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# dotenv
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Data files (raw large datasets - NOT committed)
+data/raw/*.geojson
+data/raw/*.gpkg
+data/raw/*.shp
+data/raw/*.dbf
+data/raw/*.shx
+data/raw/*.prj
+data/raw/*.zip
+data/raw/*.csv
+
+# But DO commit the cities catalog CSV and processed outputs
+!data/processed/*.csv
+!data/exports/*.csv
+!data/exports/*.md
+
+# Folium maps (generated - large HTML)
+data/exports/roman_roads_interactive.html
+
+# Matplotlib outputs
+data/exports/*.png
+
+# Logs
+*.log
+logs/
+
+# Flask
+instance/
+.webassets-cache
+
+# pytest
+.pytest_cache/
+
+# ruff
+.ruff_cache/
