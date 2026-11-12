@@ -92,6 +92,10 @@ python run.py
 
 Open http://localhost:5000 in your browser.
 
+### 6. Deploy the Dashboard
+
+The app is configured for Render with Gunicorn. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the complete GitHub-to-live deployment guide. The included `render.yaml` configures the build command, production settings, generated secret key, and health check.
+
 ---
 
 ## Data Sources

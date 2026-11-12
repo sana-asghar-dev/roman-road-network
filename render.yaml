@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: roman-road-network
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT run:app
+    healthCheckPath: /
+    envVars:
+      - key: FLASK_CONFIG
+        value: app.config.ProductionConfig
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true

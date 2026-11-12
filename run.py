@@ -25,7 +25,8 @@ app = create_app(os.environ.get("FLASK_CONFIG", "app.config.DevelopmentConfig"))
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    debug = os.environ.get("FLASK_DEBUG", "1") == "1"
-    print(f" * Starting Roman Road Network Dashboard on http://127.0.0.1:{port}")
-    app.run(host="127.0.0.1", port=port, debug=debug)
+    host = os.environ.get("FLASK_HOST", "0.0.0.0")
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    print(f" * Starting Roman Road Network Dashboard on http://{host}:{port}")
+    app.run(host=host, port=port, debug=debug)
 
