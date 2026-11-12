@@ -11,10 +11,10 @@
             </p>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
-            <a href="{{ url_for('static', filename='../data/exports/roman_roads_map.png') }}" target="_blank" class="btn-clean-secondary text-decoration-none">
+            <a href="{{ url_for('main.export_file', filename='roman_roads_map.png') }}" target="_blank" class="btn-clean-secondary text-decoration-none">
                 <i class="bi bi-file-earmark-image me-1"></i> Static Map (300 DPI)
             </a>
-            <a href="{{ url_for('static', filename='../data/exports/clustered_cities.geojson') }}" download class="btn-clean-secondary text-decoration-none">
+            <a href="{{ url_for('main.export_file', filename='clustered_cities.geojson') }}" download class="btn-clean-secondary text-decoration-none">
                 <i class="bi bi-download me-1"></i> GeoJSON Export
             </a>
         </div>

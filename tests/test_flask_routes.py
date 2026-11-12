@@ -89,3 +89,13 @@ class TestFlaskRoutes:
         assert "Itiner-e" in html
         assert "Pleiades" in html
 
+    def test_export_file_routes(self, client):
+        """GET /exports/... and /data/exports/... should return 200 for static map."""
+        res1 = client.get("/exports/roman_roads_map.png")
+        assert res1.status_code == 200
+        assert res1.mimetype == "image/png"
+
+        res2 = client.get("/data/exports/roman_roads_map.png")
+        assert res2.status_code == 200
+        assert res2.mimetype == "image/png"
+
