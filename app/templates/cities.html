@@ -1,97 +1,97 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container py-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+<header class="page-header">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
         <div>
-            <h1 class="h3 fw-bold text-roman-crimson mb-1">Roman Italian Cities Explorer</h1>
-            <p class="text-muted mb-0">
-                Directory of 45 historically significant settlements across Roman Italy with Pleiades identifiers, Augustan regions, centrality metrics, and K-means clusters.
+            <span class="eyebrow-tag">Settlement Gazetteer Directory</span>
+            <h1>Roman Italian Cities Explorer</h1>
+            <p class="page-header-lead mb-0">
+                Directory of 45 Roman Italian settlements with canonical Pleiades identifiers, Augustan regions, centrality scores, and K-means cluster classifications.
             </p>
         </div>
-        <div>
-            <span class="badge bg-secondary px-3 py-2">Showing {{ cities|length }} of {{ all_cities|length }} Cities</span>
+        <div class="flex-shrink-0">
+            <span class="badge bg-light text-secondary border px-3 py-2 fw-normal">
+                {{ cities|length }} of {{ all_cities|length }} Settlements
+            </span>
         </div>
     </div>
+</header>
 
-    <!-- Filters and Search Toolbar -->
-    <div class="card bg-white shadow-sm border-0 p-3 mb-4">
-        <form method="GET" action="{{ url_for('cities.cities') }}" class="row g-3 align-items-center">
+<div class="container mb-5">
+    <!-- Filter Toolbar -->
+    <div class="card-clean p-3 mb-4">
+        <form method="GET" action="{{ url_for('cities.cities') }}" class="row g-2 align-items-center">
             <div class="col-md-5">
-                <div class="input-group">
-                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
-                    <input type="text" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Search by Latin name, modern name, or region...">
-                </div>
+                <input type="text" name="q" value="{{ query }}" class="form-control-clean w-100" placeholder="Search by Latin name, modern name, or region...">
             </div>
             <div class="col-md-3">
-                <select name="cluster" class="form-select">
-                    <option value="">All Clusters (A, B, C)</option>
-                    <option value="A" {% if cluster_filter == 'A' %}selected{% endif %}>Cluster A — High Hubs</option>
-                    <option value="B" {% if cluster_filter == 'B' %}selected{% endif %}>Cluster B — Regional</option>
-                    <option value="C" {% if cluster_filter == 'C' %}selected{% endif %}>Cluster C — Peripheral</option>
+                <select name="cluster" class="form-select-clean w-100">
+                    <option value="">All Clusters</option>
+                    <option value="A" {% if cluster_filter == 'A' %}selected{% endif %}>Cluster A · Macro-Hubs</option>
+                    <option value="B" {% if cluster_filter == 'B' %}selected{% endif %}>Cluster B · Regional</option>
+                    <option value="C" {% if cluster_filter == 'C' %}selected{% endif %}>Cluster C · Peripheral</option>
                 </select>
             </div>
             <div class="col-md-3">
-                <select name="region" class="form-select">
+                <select name="region" class="form-select-clean w-100">
                     <option value="">All Augustan Regions</option>
                     {% for reg in regions %}
                     <option value="{{ reg }}" {% if region_filter == reg %}selected{% endif %}>{{ reg }}</option>
                     {% endfor %}
                 </select>
             </div>
-            <div class="col-md-1 d-flex gap-2">
-                <button type="submit" class="btn btn-warning w-100 fw-semibold">Filter</button>
+            <div class="col-md-1">
+                <button type="submit" class="btn-clean-primary w-100">Filter</button>
             </div>
         </form>
     </div>
 
     <!-- Cities Table -->
-    <div class="card bg-white shadow-sm border-0 overflow-hidden">
+    <div class="card-clean overflow-hidden">
         <div class="table-responsive">
-            <table class="table table-hover table-custom-hover align-middle mb-0">
-                <thead class="table-light">
+            <table class="table-clean">
+                <thead>
                     <tr>
                         <th>Latin Toponym</th>
                         <th>Modern Equivalent</th>
                         <th>Augustan Region</th>
-                        <th class="text-center">Coordinates (WGS84)</th>
+                        <th class="text-center">Coordinates</th>
                         <th class="text-center">Betweenness (Rank)</th>
-                        <th class="text-center">Degree (k)</th>
+                        <th class="text-center">Degree</th>
                         <th class="text-center">Cluster</th>
-                        <th class="text-center">Pleiades Gazetteer</th>
+                        <th class="text-center">Pleiades Link</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% if cities %}
                         {% for city in cities %}
                         <tr>
-                            <td>
-                                <strong class="text-roman-crimson">{{ city.latin_name }}</strong>
-                            </td>
+                            <td><strong>{{ city.latin_name }}</strong></td>
                             <td class="text-muted">{{ city.modern_name }}</td>
-                            <td><span class="badge bg-light text-dark border">{{ city.region }}</span></td>
+                            <td><span class="badge bg-light text-secondary border px-2 py-1 fw-normal">{{ city.region }}</span></td>
                             <td class="text-center small font-monospace text-muted">
-                                {{ "%.3f"|format(city.lat|float) }}°N, {{ "%.3f"|format(city.lon|float) }}°E
+                                {{ "%.3f"|format(city.lat|float) }}°, {{ "%.3f"|format(city.lon|float) }}°
                             </td>
                             <td class="text-center">
-                                <span class="font-monospace fw-semibold text-primary">
+                                <span class="font-monospace fw-semibold text-dark">
                                     {{ "%.4f"|format(city.betweenness_centrality|float) }}
                                 </span>
                                 <small class="text-muted">(#{{ city.betweenness_rank or '—' }})</small>
                             </td>
-                            <td class="text-center fw-bold">{{ city.degree or '—' }}</td>
+                            <td class="text-center fw-semibold text-dark">{{ city.degree or '—' }}</td>
                             <td class="text-center">
                                 {% if city.cluster_label == 'A' %}
-                                <span class="badge badge-cluster-a" title="{{ cluster_labels.A }}">Cluster A</span>
+                                <span class="badge-cluster badge-cluster-a">Cluster A</span>
                                 {% elif city.cluster_label == 'B' %}
-                                <span class="badge badge-cluster-b" title="{{ cluster_labels.B }}">Cluster B</span>
+                                <span class="badge-cluster badge-cluster-b">Cluster B</span>
                                 {% else %}
-                                <span class="badge badge-cluster-c" title="{{ cluster_labels.C }}">Cluster C</span>
+                                <span class="badge-cluster badge-cluster-c">Cluster C</span>
                                 {% endif %}
                             </td>
                             <td class="text-center">
-                                <a href="https://pleiades.stoa.org/places/{{ city.pleiades_id }}" target="_blank" class="btn btn-sm btn-outline-secondary">
-                                    <i class="bi bi-box-arrow-up-right me-1"></i> #{{ city.pleiades_id }}
+                                <a href="https://pleiades.stoa.org/places/{{ city.pleiades_id }}" target="_blank" class="btn-clean-secondary text-decoration-none py-1 px-2" style="font-size: 0.75rem;">
+                                    #{{ city.pleiades_id }} <i class="bi bi-box-arrow-up-right ms-1" style="font-size: 0.68rem;"></i>
                                 </a>
                             </td>
                         </tr>
@@ -109,4 +109,3 @@
     </div>
 </div>
 {% endblock %}
-

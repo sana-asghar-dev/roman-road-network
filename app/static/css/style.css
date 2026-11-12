@@ -1,86 +1,306 @@
-/* Roman Road Network - Custom Academic Styling */
+/* ==========================================================================
+   Viae Romanae — Clean, Sleek, Academic Design System
+   Minimalist, refined styling focused purely on research representation.
+   ========================================================================== */
 
 :root {
-    --roman-crimson: #722F37;
-    --roman-crimson-dark: #58181F;
-    --roman-gold: #D4AF37;
-    --roman-gold-light: #F3E5AB;
-    --roman-stone: #EFECE6;
-    --roman-dark-stone: #3A3532;
-    --cluster-a: #E69F00;
-    --cluster-b: #56B4E9;
-    --cluster-c: #009E73;
+    --bg-page: #fbfbfb;
+    --bg-surface: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --border-subtle: #e5e7eb;
+    --border-card: #f0f0f2;
+    
+    /* Academic Roman Accent - Muted Wine & Warm Slate */
+    --accent-roman: #7c2d37;
+    --accent-roman-subtle: #fbf2f3;
+    --accent-bronze: #8c6d37;
+    --nav-bg: #131417;
+    --nav-border: #23252a;
+    
+    /* Muted, tasteful cluster tags */
+    --cluster-a-bg: #fef3c7;
+    --cluster-a-text: #92400e;
+    --cluster-a-border: #fde68a;
+
+    --cluster-b-bg: #e0f2fe;
+    --cluster-b-text: #075985;
+    --cluster-b-border: #bae6fd;
+
+    --cluster-c-bg: #ecfdf5;
+    --cluster-c-text: #065f46;
+    --cluster-c-border: #a7f3d0;
 }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #2b2b2b;
-    background-color: #f8f9fa;
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, .brand-title {
-    font-family: 'Cinzel', serif;
-    letter-spacing: 0.03em;
+/* Elegant Headers */
+h1, h2, h3, h4, h5, .brand-title {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 p, .prose {
-    font-family: 'Lora', Georgia, serif;
-    line-height: 1.65;
+    color: var(--text-secondary);
+    line-height: 1.68;
+    font-size: 0.96rem;
 }
 
-.fs-xs {
+/* Sleek Minimalist Navbar */
+.navbar-custom {
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.navbar-custom .navbar-brand {
+    color: #ffffff !important;
+}
+
+.navbar-custom .nav-link {
+    color: #9ca3af !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem !important;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-custom .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12);
+    font-weight: 600;
+}
+
+/* Elegant Page Header Section */
+.page-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 2.75rem 0 2.25rem 0;
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 1.85rem;
+    line-height: 1.25;
+    margin-bottom: 0.4rem;
+}
+
+.page-header-lead {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    max-width: 780px;
+}
+
+.eyebrow-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-roman);
+    background-color: var(--accent-roman-subtle);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+/* Clean Cards */
+.card-clean {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease;
+}
+
+.card-clean:hover {
+    border-color: #d1d5db;
+}
+
+/* Sleek Minimalist Metric Card */
+.stat-box {
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    height: 100%;
+}
+
+.stat-box-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.stat-box-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.stat-box-sub {
     font-size: 0.78rem;
+    color: var(--text-muted);
 }
 
-.bg-roman-crimson {
-    background-color: var(--roman-crimson) !important;
-}
-
-.text-roman-gold {
-    color: var(--roman-gold) !important;
-}
-
-.border-roman-gold {
-    border-color: var(--roman-gold) !important;
+/* Refined Cluster Badges */
+.badge-cluster {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
 }
 
 .badge-cluster-a {
-    background-color: var(--cluster-a);
-    color: #000;
-    font-weight: 600;
+    background-color: var(--cluster-a-bg);
+    color: var(--cluster-a-text);
+    border-color: var(--cluster-a-border);
 }
 
 .badge-cluster-b {
-    background-color: var(--cluster-b);
-    color: #000;
-    font-weight: 600;
+    background-color: var(--cluster-b-bg);
+    color: var(--cluster-b-text);
+    border-color: var(--cluster-b-border);
 }
 
 .badge-cluster-c {
-    background-color: var(--cluster-c);
-    color: #fff;
+    background-color: var(--cluster-c-bg);
+    color: var(--cluster-c-text);
+    border-color: var(--cluster-c-border);
+}
+
+/* Clean Minimal Tables */
+.table-clean {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.table-clean thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    background-color: #f9fafb;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+}
+
+.table-clean tbody td {
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f3f4f6;
+    color: var(--text-secondary);
+}
+
+.table-clean tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-clean tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.table-clean td strong {
+    color: var(--text-primary);
     font-weight: 600;
 }
 
-.card-stat {
+/* Subtle Filter Inputs */
+.form-control-clean, .form-select-clean {
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.85rem;
+    color: var(--text-primary);
+    background-color: #ffffff;
+    box-shadow: none;
+    transition: border-color 0.15s ease;
+}
+
+.form-control-clean:focus, .form-select-clean:focus {
+    border-color: var(--accent-roman);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(124, 45, 55, 0.1);
+}
+
+.btn-clean-primary {
+    background-color: var(--accent-roman);
+    color: #ffffff;
     border: none;
-    border-radius: 10px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.5rem 1.15rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
 }
 
-.card-stat:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
+.btn-clean-primary:hover {
+    background-color: #63232b;
+    color: #ffffff;
 }
 
-.hero-banner {
-    background: linear-gradient(135deg, var(--roman-crimson) 0%, var(--roman-crimson-dark) 100%);
-    color: white;
-    padding: 3.5rem 1rem;
-    border-bottom: 3px solid var(--roman-gold);
+.btn-clean-secondary {
+    background-color: #ffffff;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.15s ease;
 }
 
-.table-custom-hover tbody tr:hover {
-    background-color: rgba(212, 175, 55, 0.08);
+.btn-clean-secondary:hover {
+    background-color: #f9fafb;
+    color: var(--text-primary);
+    border-color: #d1d5db;
 }
 
+/* Minimalist Clean Footer */
+.footer-clean {
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-subtle);
+    padding: 1.75rem 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.footer-clean strong {
+    color: var(--text-primary);
+}
