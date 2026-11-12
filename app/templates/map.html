@@ -10,21 +10,127 @@
                 45 Roman settlements with Itiner-e consular highway alignments. Node radii scale with betweenness centrality; colors indicate K-means clusters.
             </p>
         </div>
-        <div class="flex-shrink-0">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
             <a href="{{ url_for('static', filename='../data/exports/roman_roads_map.png') }}" target="_blank" class="btn-clean-secondary text-decoration-none">
                 <i class="bi bi-file-earmark-image me-1"></i> Static Map (300 DPI)
+            </a>
+            <a href="{{ url_for('static', filename='../data/exports/clustered_cities.geojson') }}" download class="btn-clean-secondary text-decoration-none">
+                <i class="bi bi-download me-1"></i> GeoJSON Export
             </a>
         </div>
     </div>
 </header>
 
 <div class="container mb-5">
+    <!-- Interactive Map Controls & Jump Toolbar -->
+    <div class="card-clean p-3 mb-3">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <label for="citySelect" class="form-label small text-muted mb-1 fw-semibold">
+                    <i class="bi bi-geo-alt me-1"></i> Select City to Inspect:
+                </label>
+                <select id="citySelect" class="form-select-clean w-100">
+                    <option value="">-- Choose from 45 Roman Italian Cities --</option>
+                    {% for city in cities %}
+                    <option value="{{ city.pleiades_id }}" 
+                            data-latin="{{ city.latin_name }}"
+                            data-modern="{{ city.modern_name }}"
+                            data-region="{{ city.region }}"
+                            data-cluster="{{ city.cluster_label }}"
+                            data-cluster-desc="{{ city.cluster_description }}"
+                            data-degree="{{ city.degree }}"
+                            data-dc="{{ '%.4f'|format(city.degree_centrality) }}"
+                            data-bc="{{ '%.4f'|format(city.betweenness_centrality) }}"
+                            data-bc-w="{{ '%.4f'|format(city.betweenness_centrality_weighted) }}"
+                            data-bc-rank="{{ city.betweenness_rank }}"
+                            data-dc-rank="{{ city.degree_rank }}"
+                            data-lat="{{ city.lat }}"
+                            data-lon="{{ city.lon }}">
+                        [{{ city.cluster_label }}] {{ city.latin_name }} ({{ city.modern_name }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-7">
+                <div class="d-flex flex-wrap align-items-center gap-2 justify-content-md-end mt-2 mt-md-0">
+                    <span class="small text-muted me-1 fw-semibold">Network Summary:</span>
+                    <span class="badge-cluster" style="background:#f3f4f6; color:#374151; border-color:#e5e7eb;">
+                        45 Cities
+                    </span>
+                    <span class="badge-cluster badge-cluster-a">
+                        Cluster A: 2 Hubs
+                    </span>
+                    <span class="badge-cluster badge-cluster-b">
+                        Cluster B: 24 Connectors
+                    </span>
+                    <span class="badge-cluster badge-cluster-c">
+                        Cluster C: 19 Peripheral
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic City Inspector Panel -->
+        <div id="cityInspector" class="mt-3 pt-3 border-top" style="display: none;">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span id="inspectClusterBadge" class="badge-cluster"></span>
+                        <h4 id="inspectLatinName" class="mb-0 fs-5 text-dark fw-bold" style="font-family:'Lora',serif;"></h4>
+                    </div>
+                    <div class="small text-muted">
+                        <span id="inspectModernName" class="fw-semibold text-secondary"></span> · 
+                        <span id="inspectRegion"></span>
+                    </div>
+                    <div class="mt-2">
+                        <a id="inspectPleiadesLink" href="#" target="_blank" class="small text-decoration-none" style="color:var(--accent-roman); font-weight:600;">
+                            <i class="bi bi-box-arrow-up-right me-1"></i> Pleiades Gazetteer Record
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row g-2 text-center">
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 rounded bg-light border border-subtle">
+                                <div class="fs-xs text-muted text-uppercase fw-semibold">Betweenness Rank</div>
+                                <div id="inspectBcRank" class="fs-6 fw-bold text-dark">-</div>
+                                <div id="inspectBcVal" class="fs-xs font-monospace text-muted">-</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 rounded bg-light border border-subtle">
+                                <div class="fs-xs text-muted text-uppercase fw-semibold">Direct Links</div>
+                                <div id="inspectDegree" class="fs-6 fw-bold text-dark">-</div>
+                                <div id="inspectDcRank" class="fs-xs font-monospace text-muted">-</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 rounded bg-light border border-subtle">
+                                <div class="fs-xs text-muted text-uppercase fw-semibold">Degree Centrality</div>
+                                <div id="inspectDcVal" class="fs-6 fw-bold text-dark">-</div>
+                                <div class="fs-xs text-muted">Normalized score</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 rounded bg-light border border-subtle">
+                                <div class="fs-xs text-muted text-uppercase fw-semibold">Distance-Weighted BC</div>
+                                <div id="inspectBcWVal" class="fs-6 fw-bold text-dark">-</div>
+                                <div class="fs-xs text-muted">Metric km shortest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Map Canvas Card -->
     <div class="card-clean overflow-hidden mb-4" style="background-color: #f8fafc;">
         {% if has_map %}
             <iframe 
+                id="mapIframe"
                 src="{{ url_for('map.map_embed') }}" 
-                style="width: 100%; height: 700px; border: 0; display: block;" 
+                style="width: 100%; height: 720px; border: 0; display: block;" 
                 loading="lazy"
                 title="Interactive Roman Road Network Map">
             </iframe>
@@ -42,28 +148,86 @@
                 <div class="stat-box-label mb-2">Cartographic Legend</div>
                 <div class="d-flex flex-column gap-2 small">
                     <div class="d-flex align-items-center">
-                        <span class="badge-cluster badge-cluster-a me-2" style="width: 16px; height: 16px; padding: 0;"></span>
-                        <span><strong>Cluster A:</strong> High-Connectivity Hubs (Roma, Capua)</span>
+                        <span class="badge-cluster badge-cluster-a me-2" style="width: 14px; height: 14px; padding: 0;"></span>
+                        <span><strong>Cluster A:</strong> Macro-Hub Cities (Roma, Capua) — Key trans-peninsular arterial nodes</span>
                     </div>
                     <div class="d-flex align-items-center">
-                        <span class="badge-cluster badge-cluster-b me-2" style="width: 16px; height: 16px; padding: 0;"></span>
-                        <span><strong>Cluster B:</strong> Regional Connectors (e.g. Bononia, Verona)</span>
+                        <span class="badge-cluster badge-cluster-b me-2" style="width: 14px; height: 14px; padding: 0;"></span>
+                        <span><strong>Cluster B:</strong> Regional Connectors (e.g. Bononia, Verona, Pisae) — Po plain & trans-Apennine junctions</span>
                     </div>
                     <div class="d-flex align-items-center">
-                        <span class="badge-cluster badge-cluster-c me-2" style="width: 16px; height: 16px; padding: 0;"></span>
-                        <span><strong>Cluster C:</strong> Peripheral & Port Termini (e.g. Ostia, Rhegium)</span>
+                        <span class="badge-cluster badge-cluster-c me-2" style="width: 14px; height: 14px; padding: 0;"></span>
+                        <span><strong>Cluster C:</strong> Peripheral & Maritime Termini (e.g. Ostia, Brundisium) — Overland highway endpoints</span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-7">
             <div class="card-clean p-3 h-100">
-                <div class="stat-box-label mb-2">Geospatial Projection & Snapping</div>
+                <div class="stat-box-label mb-2">Geospatial Projection & Snapping Protocol</div>
                 <p class="small text-muted mb-0">
-                    Calculated in projected metric CRS <strong>EPSG:32632 (UTM Zone 32N)</strong>. Settlement point coordinates were matched to the nearest road segment within a maximum tolerance of 10 km (logged in <code>snapping_report.csv</code>). Marker sizes scale proportionally to unweighted Betweenness Centrality.
+                    Distances and coordinates projected in metric CRS <strong>EPSG:32632 (UTM Zone 32N)</strong>. Settlement point coordinates from Pleiades were geometrically snapped to the nearest Itiner-e consular road segment within a maximum tolerance of 10 km (details in <code>snapping_report.csv</code>). Circle marker diameters scale with betweenness centrality ($r \propto C_B^{0.6}$).
                 </p>
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const citySelect = document.getElementById("citySelect");
+    const inspector = document.getElementById("cityInspector");
+
+    if (citySelect) {
+        citySelect.addEventListener("change", function() {
+            const selectedOpt = citySelect.options[citySelect.selectedIndex];
+            if (!selectedOpt.value) {
+                inspector.style.display = "none";
+                return;
+            }
+
+            const latin = selectedOpt.getAttribute("data-latin");
+            const modern = selectedOpt.getAttribute("data-modern");
+            const region = selectedOpt.getAttribute("data-region");
+            const cluster = selectedOpt.getAttribute("data-cluster");
+            const clusterDesc = selectedOpt.getAttribute("data-cluster-desc");
+            const degree = selectedOpt.getAttribute("data-degree");
+            const dc = selectedOpt.getAttribute("data-dc");
+            const bc = selectedOpt.getAttribute("data-bc");
+            const bcW = selectedOpt.getAttribute("data-bc-w");
+            const bcRank = selectedOpt.getAttribute("data-bc-rank");
+            const dcRank = selectedOpt.getAttribute("data-dc-rank");
+            const pleiadesId = selectedOpt.value;
+
+            document.getElementById("inspectLatinName").textContent = latin;
+            document.getElementById("inspectModernName").textContent = modern;
+            document.getElementById("inspectRegion").textContent = region;
+            document.getElementById("inspectBcRank").textContent = "#" + bcRank + " of 45";
+            document.getElementById("inspectBcVal").textContent = "Score: " + bc;
+            document.getElementById("inspectDegree").textContent = degree + " routes";
+            document.getElementById("inspectDcRank").textContent = "Rank #" + dcRank;
+            document.getElementById("inspectDcVal").textContent = dc;
+            document.getElementById("inspectBcWVal").textContent = bcW;
+            document.getElementById("inspectPleiadesLink").href = "https://pleiades.stoa.org/places/" + pleiadesId;
+
+            const badgeElem = document.getElementById("inspectClusterBadge");
+            badgeElem.className = "badge-cluster";
+            if (cluster === "A") {
+                badgeElem.classList.add("badge-cluster-a");
+                badgeElem.textContent = "Cluster A · Macro-Hub";
+            } else if (cluster === "B") {
+                badgeElem.classList.add("badge-cluster-b");
+                badgeElem.textContent = "Cluster B · Connector";
+            } else {
+                badgeElem.classList.add("badge-cluster-c");
+                badgeElem.textContent = "Cluster C · Peripheral";
+            }
+
+            inspector.style.display = "block";
+        });
+    }
+});
+</script>
 {% endblock %}

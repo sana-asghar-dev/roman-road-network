@@ -6,7 +6,7 @@
         <span class="eyebrow-tag">Machine Learning Clustering</span>
         <h1>K-Means Centrality Profiles</h1>
         <p class="page-header-lead mb-0">
-            Unsupervised clustering of 45 Roman Italian cities on standardized Degree and Betweenness Centrality (<code>k=3</code>, <code>random_state=42</code>) to identify functional connectivity patterns.
+            Unsupervised clustering of 45 Roman Italian cities on standardized Degree and Betweenness Centrality (<code>k=3</code>, <code>random_state=42</code>) to identify functional connectivity archetypes without historical bias.
         </p>
     </div>
 </header>
@@ -16,103 +16,257 @@
     <div class="row g-4 mb-4">
         <div class="col-lg-8">
             <div class="card-clean p-4 h-100">
-                <h5 class="mb-1">Centrality Feature Space</h5>
-                <p class="small text-muted mb-3">Degree Centrality vs. Betweenness Centrality with K-Means cluster color assignment.</p>
-                <div id="scatterPlot" style="height: 460px;"></div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Centrality Feature Space & Centroids</h5>
+                    <span class="fs-xs text-muted">★ Diamond = Mathematical Centroid</span>
+                </div>
+                <p class="small text-muted mb-3">Degree Centrality ($C_D$) vs. Betweenness Centrality ($C_B$) with cluster assignments and centroids.</p>
+                <div id="scatterPlot" style="height: 470px;"></div>
             </div>
         </div>
         <div class="col-lg-4">
-            <div class="card-clean p-4 h-100">
-                <h5 class="mb-3">Cluster Profiles</h5>
-                
-                <div class="d-flex flex-column gap-3">
-                    <div class="p-3 rounded border border-subtle bg-light">
-                        <div class="d-flex align-items-center mb-1">
-                            <span class="badge-cluster badge-cluster-a me-2">Cluster A</span>
-                            <strong class="small">Macro-Hub Cities (2)</strong>
+            <div class="card-clean p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="mb-3">Cluster Archetypes</h5>
+                    
+                    <div class="d-flex flex-column gap-3">
+                        <div class="p-3 rounded border border-subtle bg-light">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <span class="badge-cluster badge-cluster-a">Cluster A</span>
+                                <strong class="small text-dark">2 Cities (4.4%)</strong>
+                            </div>
+                            <div class="fw-semibold small text-dark mb-1">Macro-Hub Cities</div>
+                            <p class="fs-xs mb-0 text-muted">
+                                <em>Roma</em> & <em>Capua</em>. Extreme betweenness centrality ($C_B \ge 0.47$) and radiating consular highway origin points.
+                            </p>
                         </div>
-                        <p class="fs-xs mb-0 text-muted">
-                            Roma & Capua. Supreme betweenness and radiating consular highway origin points.
-                        </p>
-                    </div>
 
-                    <div class="p-3 rounded border border-subtle bg-light">
-                        <div class="d-flex align-items-center mb-1">
-                            <span class="badge-cluster badge-cluster-b me-2">Cluster B</span>
-                            <strong class="small">Regional Connectors (24)</strong>
+                        <div class="p-3 rounded border border-subtle bg-light">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <span class="badge-cluster badge-cluster-b">Cluster B</span>
+                                <strong class="small text-dark">24 Cities (53.3%)</strong>
+                            </div>
+                            <div class="fw-semibold small text-dark mb-1">Regional Connectors</div>
+                            <p class="fs-xs mb-0 text-muted">
+                                <em>Bononia, Verona, Pisae, Genua, Florentia, Ariminum</em>. Trans-Apennine & Po plain crossroads maintaining regional flow.
+                            </p>
                         </div>
-                        <p class="fs-xs mb-0 text-muted">
-                            Bononia, Verona, Pisae, Genua, Florentia. Trans-Apennine & Po plain crossroads.
-                        </p>
-                    </div>
 
-                    <div class="p-3 rounded border border-subtle bg-light">
-                        <div class="d-flex align-items-center mb-1">
-                            <span class="badge-cluster badge-cluster-c me-2">Cluster C</span>
-                            <strong class="small">Peripheral & Ports (19)</strong>
+                        <div class="p-3 rounded border border-subtle bg-light">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <span class="badge-cluster badge-cluster-c">Cluster C</span>
+                                <strong class="small text-dark">19 Cities (42.2%)</strong>
+                            </div>
+                            <div class="fw-semibold small text-dark mb-1">Peripheral & Maritime Termini</div>
+                            <p class="fs-xs mb-0 text-muted">
+                                <em>Ostia, Brundisium, Rhegium, Puteoli</em>. Terrestrial road endpoints and sea-oriented trading harbors.
+                            </p>
                         </div>
-                        <p class="fs-xs mb-0 text-muted">
-                            Ostia, Brundisium, Rhegium, Puteoli. Highway termini and sea-oriented ports.
-                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-top mt-3">
+                    <div class="fs-xs text-muted">
+                        <strong>Standardization:</strong> <code>StandardScaler</code> applied before fitting to equalize variance between Degree ($\sigma = 0.025$) and Betweenness ($\sigma = 0.108$).
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Cluster Table & Silhouette Evaluation -->
-    <div class="row g-4">
-        <div class="col-lg-7">
-            <div class="card-clean overflow-hidden h-100">
-                <div class="p-3 px-4 border-bottom">
-                    <h5 class="mb-0 fs-6">Cluster Centroid Statistics</h5>
+    <!-- Dual Mathematical Evaluation: Elbow + Silhouette Side-by-Side -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card-clean p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Elbow Method: Inertia vs. k</h5>
+                    <span class="fs-xs text-muted">Sum of Squared Errors</span>
                 </div>
-                <div class="table-responsive">
-                    <table class="table-clean">
-                        <thead>
-                            <tr>
-                                <th>Cluster</th>
-                                <th>Classification</th>
-                                <th class="text-center">Count</th>
-                                <th class="text-center">Mean Degree</th>
-                                <th class="text-center">Mean Betweenness</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% if cluster_profiles %}
-                                {% for prof in cluster_profiles %}
-                                <tr>
-                                    <td>
-                                        {% if prof.cluster_label == 'A' %}
-                                        <span class="badge-cluster badge-cluster-a">A</span>
-                                        {% elif prof.cluster_label == 'B' %}
-                                        <span class="badge-cluster badge-cluster-b">B</span>
-                                        {% else %}
-                                        <span class="badge-cluster badge-cluster-c">C</span>
-                                        {% endif %}
-                                    </td>
-                                    <td><strong>{{ prof.cluster_description }}</strong></td>
-                                    <td class="text-center fw-semibold text-dark">{{ prof.n_cities }}</td>
-                                    <td class="text-center font-monospace text-muted">{{ "%.4f"|format(prof.mean_degree|float) }}</td>
-                                    <td class="text-center font-monospace text-dark fw-semibold">{{ "%.4f"|format(prof.mean_betweenness|float) }}</td>
-                                </tr>
-                                {% endfor %}
-                            {% else %}
-                                <tr>
-                                    <td colspan="5" class="text-center py-3 text-muted">No cluster profiles available.</td>
-                                </tr>
-                            {% endif %}
-                        </tbody>
-                    </table>
-                </div>
+                <p class="small text-muted mb-2">The drop in inertia from $k=2$ to $k=3$ is 56.8% ($45.22 \rightarrow 19.51$), marking the key elbow inflection.</p>
+                <div id="elbowChart" style="height: 250px;"></div>
             </div>
         </div>
 
-        <div class="col-lg-5">
+        <div class="col-lg-6">
             <div class="card-clean p-4 h-100">
-                <h5 class="mb-1">Silhouette Score Evaluation (k = 2 to 5)</h5>
-                <p class="small text-muted mb-2">Mathematical cluster quality across candidate k values.</p>
-                <div id="silhouetteChart" style="height: 220px;"></div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Silhouette Score (k = 2 to 5)</h5>
+                    <span class="fs-xs text-muted">Cohesion vs. Separation</span>
+                </div>
+                <p class="small text-muted mb-2">Mathematical cluster quality across candidate values; $k=3$ ($s = 0.5425$) aligns with historical reality.</p>
+                <div id="silhouetteChart" style="height: 250px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cluster Centroid Statistics Table -->
+    <div class="card-clean overflow-hidden mb-4">
+        <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fs-6">Cluster Centroid Statistics ($k=3$)</h5>
+            <span class="fs-xs text-muted">Derived from <code>cluster_profiles.csv</code></span>
+        </div>
+        <div class="table-responsive">
+            <table class="table-clean">
+                <thead>
+                    <tr>
+                        <th>Cluster</th>
+                        <th>Classification</th>
+                        <th class="text-center">Cities</th>
+                        <th class="text-center">Share</th>
+                        <th class="text-center">Mean Degree ($C_D$)</th>
+                        <th class="text-center">Mean Betweenness ($C_B$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if cluster_profiles %}
+                        {% for prof in cluster_profiles %}
+                        <tr>
+                            <td>
+                                {% if prof.cluster_label == 'A' %}
+                                <span class="badge-cluster badge-cluster-a">Cluster A</span>
+                                {% elif prof.cluster_label == 'B' %}
+                                <span class="badge-cluster badge-cluster-b">Cluster B</span>
+                                {% else %}
+                                <span class="badge-cluster badge-cluster-c">Cluster C</span>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ prof.cluster_description }}</strong></td>
+                            <td class="text-center fw-semibold text-dark">{{ prof.n_cities }}</td>
+                            <td class="text-center text-muted fs-xs">
+                                {% if prof.cluster_label == 'A' %}4.4%{% elif prof.cluster_label == 'B' %}53.3%{% else %}42.2%{% endif %}
+                            </td>
+                            <td class="text-center font-monospace text-muted">{{ "%.4f"|format(prof.mean_degree|float) }}</td>
+                            <td class="text-center font-monospace text-dark fw-semibold">{{ "%.4f"|format(prof.mean_betweenness|float) }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-3 text-muted">No cluster profiles available.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Interactive Cluster Explorer -->
+    <div class="card-clean p-4 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+            <div>
+                <h5 class="mb-0">Cluster Membership Directory</h5>
+                <span class="fs-xs text-muted">Explore cities grouped within each cluster archetype</span>
+            </div>
+            <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-secondary active" id="tabClusterA" onclick="showCluster('A')">
+                    Cluster A (2 Hubs)
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="tabClusterB" onclick="showCluster('B')">
+                    Cluster B (24 Connectors)
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="tabClusterC" onclick="showCluster('C')">
+                    Cluster C (19 Peripheral)
+                </button>
+            </div>
+        </div>
+
+        <!-- Cluster A Pane -->
+        <div id="paneClusterA" class="cluster-pane">
+            <div class="row g-3">
+                {% for city in cities_by_cluster.A %}
+                <div class="col-md-6">
+                    <div class="p-3 rounded border border-subtle bg-light">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-family:'Lora',serif; font-size:1.05rem;">{{ city.latin_name }}</h6>
+                                <span class="small text-muted">{{ city.modern_name }} · {{ city.region }}</span>
+                            </div>
+                            <span class="badge-cluster badge-cluster-a">BC Rank #{{ city.betweenness_rank }}</span>
+                        </div>
+                        <div class="d-flex gap-3 fs-xs text-muted">
+                            <span><strong>Betweenness:</strong> {{ "%.4f"|format(city.betweenness_centrality|float) }}</span>
+                            <span><strong>Degree:</strong> {{ city.degree }} links ({{ "%.4f"|format(city.degree_centrality|float) }})</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Cluster B Pane -->
+        <div id="paneClusterB" class="cluster-pane" style="display: none;">
+            <div class="row g-3">
+                {% for city in cities_by_cluster.B %}
+                <div class="col-md-4 col-sm-6">
+                    <div class="p-3 rounded border border-subtle bg-light h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <strong class="text-dark" style="font-family:'Lora',serif;">{{ city.latin_name }}</strong>
+                            <span class="badge-cluster badge-cluster-b" style="font-size:0.65rem;">#{{ city.betweenness_rank }}</span>
+                        </div>
+                        <div class="fs-xs text-muted mb-2">{{ city.modern_name }} · {{ city.region }}</div>
+                        <div class="fs-xs text-muted d-flex justify-content-between">
+                            <span>BC: <strong>{{ "%.4f"|format(city.betweenness_centrality|float) }}</strong></span>
+                            <span>Links: <strong>{{ city.degree }}</strong></span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Cluster C Pane -->
+        <div id="paneClusterC" class="cluster-pane" style="display: none;">
+            <div class="row g-3">
+                {% for city in cities_by_cluster.C %}
+                <div class="col-md-4 col-sm-6">
+                    <div class="p-3 rounded border border-subtle bg-light h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <strong class="text-dark" style="font-family:'Lora',serif;">{{ city.latin_name }}</strong>
+                            <span class="badge-cluster badge-cluster-c" style="font-size:0.65rem;">#{{ city.betweenness_rank }}</span>
+                        </div>
+                        <div class="fs-xs text-muted mb-2">{{ city.modern_name }} · {{ city.region }}</div>
+                        <div class="fs-xs text-muted d-flex justify-content-between">
+                            <span>BC: <strong>{{ "%.4f"|format(city.betweenness_centrality|float) }}</strong></span>
+                            <span>Links: <strong>{{ city.degree }}</strong></span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- The "Port City Paradox" DH Critical Reflection -->
+    <div class="card-clean p-4 border-start border-4" style="border-left-color: #0369a1 !important;">
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-water text-primary fs-5"></i>
+            <h5 class="mb-0 text-dark">Digital Humanities Critical Reflection: The "Port City Paradox"</h5>
+        </div>
+        <p class="small text-muted mb-3">
+            In our K-Means clustering, major Roman port cities—such as <strong>Ostia</strong> (port of Rome), <strong>Puteoli</strong> (the great Alexandrian grain terminal in Campania), and <strong>Brundisium</strong> (gateway to Greece and the East)—all cluster in <strong>Cluster C (Peripheral)</strong>.
+        </p>
+        <div class="row g-3">
+            <div class="col-md-7">
+                <div class="prose fs-xs text-muted">
+                    <p class="mb-2">
+                        <strong>Why do great commercial harbors cluster as peripheral?</strong>
+                        Terrestrial network centrality measures surviving paved Roman roads. In the ancient Mediterranean, maritime shipping was vastly cheaper than ox-cart overland hauling (by a factor of 10× to 60× according to ORBIS and Scheidel, 2014).
+                    </p>
+                    <p class="mb-0">
+                        Consequently, Roman trunk roads terminated at these ports to hand off goods to sea routes. To an overland shortest-path algorithm, a coastal port appears as a dead-end terminal leaf node ($C_B \le 0.03$), even though historically it was a booming empire-wide commercial engine.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="p-3 rounded bg-light border border-subtle">
+                    <div class="fs-xs fw-semibold text-dark text-uppercase mb-2">Port Cities Clustered in Cluster C:</div>
+                    <ul class="list-unstyled mb-0 fs-xs text-muted">
+                        <li class="mb-1"><i class="bi bi-dot text-success"></i> <strong>Ostia</strong> (Latium) — BC: 0.0000 (Rank #33)</li>
+                        <li class="mb-1"><i class="bi bi-dot text-success"></i> <strong>Puteoli</strong> (Campania) — BC: 0.0000 (Rank #33)</li>
+                        <li class="mb-1"><i class="bi bi-dot text-success"></i> <strong>Brundisium</strong> (Apulia) — BC: 0.0000 (Rank #33)</li>
+                        <li class="mb-1"><i class="bi bi-dot text-success"></i> <strong>Rhegium</strong> (Bruttium) — BC: 0.0000 (Rank #33)</li>
+                        <li><i class="bi bi-dot text-success"></i> <strong>Ancona</strong> (Picenum) — BC: 0.0121 (Rank #26)</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
@@ -123,17 +277,13 @@
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         const scatterTraces = {{ scatter_traces|safe }};
+        const centroids = {{ centroids|safe }};
         const silLabels = {{ sil_labels|safe }};
         const silValues = {{ sil_values|safe }};
+        const inertiaValues = {{ inertia_values|safe }};
 
         // Render Scatter Plot
         if (scatterTraces && scatterTraces.length > 0) {
-            const clusterColorMap = {
-                'Cluster A': '#b45309',
-                'Cluster B': '#0369a1',
-                'Cluster C': '#047857'
-            };
-            
             const traces = scatterTraces.map(t => {
                 let col = '#4b5563';
                 if (t.name.includes('Cluster A')) col = '#b45309';
@@ -145,17 +295,38 @@
                     y: t.y,
                     mode: 'markers+text',
                     type: 'scatter',
-                    name: t.name.split('—')[0].trim(),
+                    name: t.name.split(':')[0].trim(),
                     text: t.text,
+                    customdata: t.text.map((txt, idx) => `${t.modern[idx]} (${t.region[idx]})<br>Direct links: ${t.degree[idx]}`),
+                    hovertemplate: '<b>%{text}</b><br>%{customdata}<br>Degree: %{x}<br>Betweenness: %{y}<extra></extra>',
                     textposition: 'top center',
                     textfont: { size: 9, family: 'Inter', color: '#4b5563' },
                     marker: { size: 8, color: col, opacity: 0.85 }
                 };
             });
 
+            // Add Centroid trace
+            if (centroids && centroids.length > 0) {
+                traces.push({
+                    x: centroids.map(c => c.x),
+                    y: centroids.map(c => c.y),
+                    mode: 'markers',
+                    type: 'scatter',
+                    name: '★ Centroids',
+                    text: centroids.map(c => c.label),
+                    hovertemplate: '<b>%{text}</b><br>Mean Degree: %{x}<br>Mean Betweenness: %{y}<extra></extra>',
+                    marker: {
+                        size: 14,
+                        symbol: 'diamond',
+                        color: centroids.map(c => c.colour),
+                        line: { color: '#ffffff', width: 2 }
+                    }
+                });
+            }
+
             const layout = {
-                xaxis: { title: { text: 'Degree Centrality', font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
-                yaxis: { title: { text: 'Betweenness Centrality', font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
+                xaxis: { title: { text: 'Degree Centrality (CD)', font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
+                yaxis: { title: { text: 'Betweenness Centrality (CB)', font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
                 margin: { l: 50, r: 20, t: 10, b: 40 },
                 legend: { orientation: 'h', y: -0.15 },
                 hovermode: 'closest',
@@ -167,6 +338,28 @@
             Plotly.newPlot('scatterPlot', traces, layout, {responsive: true, displayModeBar: false});
         }
 
+        // Render Elbow Inertia Chart
+        if (silLabels && silLabels.length > 0 && inertiaValues && inertiaValues.length > 0) {
+            const elbowTrace = {
+                x: silLabels.map(k => 'k=' + k),
+                y: inertiaValues,
+                type: 'scatter',
+                mode: 'lines+markers',
+                line: { color: '#7c2d37', width: 2 },
+                marker: { size: 8, color: silLabels.map(k => k === '3' ? '#7c2d37' : '#9ca3af') },
+                hovertemplate: 'k=%{x}<br>Inertia: %{y:.2f}<extra></extra>'
+            };
+            const elbowLayout = {
+                margin: { l: 45, r: 15, t: 10, b: 35 },
+                yaxis: { title: { text: 'Inertia (SSE)', font: { size: 10, color: '#6b7280' } }, gridcolor: '#f3f4f6', tickfont: { size: 10 } },
+                xaxis: { tickfont: { size: 11 } },
+                plot_bgcolor: '#ffffff',
+                paper_bgcolor: '#ffffff',
+                font: { family: 'Inter, sans-serif' }
+            };
+            Plotly.newPlot('elbowChart', [elbowTrace], elbowLayout, {responsive: true, displayModeBar: false});
+        }
+
         // Render Silhouette Bar
         if (silLabels && silLabels.length > 0) {
             const silTrace = {
@@ -175,11 +368,12 @@
                 type: 'bar',
                 marker: {
                     color: silLabels.map(k => k === '3' ? '#7c2d37' : '#d1d5db')
-                }
+                },
+                hovertemplate: 'k=%{x}<br>Silhouette: %{y:.4f}<extra></extra>'
             };
             const silLayout = {
                 margin: { l: 35, r: 10, t: 10, b: 35 },
-                yaxis: { range: [0, 1], gridcolor: '#f3f4f6', tickfont: { size: 10 } },
+                yaxis: { range: [0, 0.8], gridcolor: '#f3f4f6', tickfont: { size: 10 }, title: { text: 'Silhouette (0–1)', font: { size: 10, color: '#6b7280' } } },
                 xaxis: { tickfont: { size: 11 } },
                 plot_bgcolor: '#ffffff',
                 paper_bgcolor: '#ffffff',
@@ -188,5 +382,23 @@
             Plotly.newPlot('silhouetteChart', [silTrace], silLayout, {responsive: true, displayModeBar: false});
         }
     });
+
+    function showCluster(clusterId) {
+        document.querySelectorAll('.cluster-pane').forEach(el => el.style.display = 'none');
+        document.getElementById('tabClusterA').classList.remove('active');
+        document.getElementById('tabClusterB').classList.remove('active');
+        document.getElementById('tabClusterC').classList.remove('active');
+
+        if (clusterId === 'A') {
+            document.getElementById('paneClusterA').style.display = 'block';
+            document.getElementById('tabClusterA').classList.add('active');
+        } else if (clusterId === 'B') {
+            document.getElementById('paneClusterB').style.display = 'block';
+            document.getElementById('tabClusterB').classList.add('active');
+        } else {
+            document.getElementById('paneClusterC').style.display = 'block';
+            document.getElementById('tabClusterC').classList.add('active');
+        }
+    }
 </script>
 {% endblock %}

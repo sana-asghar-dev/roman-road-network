@@ -6,13 +6,13 @@
         <span class="eyebrow-tag">Network Graph Theory</span>
         <h1>Connectivity & Centrality Analysis</h1>
         <p class="page-header-lead mb-0">
-            Comparing local intersection density (Degree Centrality) with systemic shortest-path brokerage (Betweenness Centrality), evaluated topologically and distance-weighted.
+            Comparing local intersection density (Degree Centrality) with systemic shortest-path brokerage (Betweenness Centrality), evaluated topologically and distance-weighted across 45 Roman Italian cities.
         </p>
     </div>
 </header>
 
 <div class="container mb-5">
-    <!-- Network Properties -->
+    <!-- Network Topological Properties -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="stat-box">
@@ -39,81 +39,289 @@
             <div class="stat-box">
                 <div class="stat-box-label">Mean Road Distance</div>
                 <div class="stat-box-value">{{ diagnostics.avg_shortest_path_length_km or '428.5' }} <span class="fs-6 fw-normal text-muted">km</span></div>
-                <div class="stat-box-sub">Metric travel distance</div>
+                <div class="stat-box-sub">Average metric travel distance</div>
             </div>
         </div>
     </div>
 
-    <!-- Chart Row: Betweenness vs Degree -->
+    <!-- Quadrant Analysis & Gateway Chokepoints -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card-clean p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Centrality Quadrant Matrix</h5>
+                    <span class="fs-xs text-muted">Dashed lines = Network Means</span>
+                </div>
+                <p class="small text-muted mb-3">
+                    Cross-plotting <strong>Degree Centrality</strong> ($C_D$) against <strong>Betweenness Centrality</strong> ($C_B$). Distinguishes local intersection hubs from systemic transit bottlenecks.
+                </p>
+                <div id="quadrantPlot" style="height: 420px;"></div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card-clean p-4 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Gateway Chokepoints</h5>
+                    <span class="badge-cluster badge-cluster-a" style="font-size:0.7rem;">Highest Divergence</span>
+                </div>
+                <p class="small text-muted mb-3">
+                    Cities where <strong>Betweenness Rank</strong> vastly exceeds <strong>Degree Rank</strong> ($\Delta = \text{Rank}(C_D) - \text{Rank}(C_B)$). These act as critical trans-peninsular funnels.
+                </p>
+                <div class="table-responsive flex-grow-1">
+                    <table class="table-clean">
+                        <thead>
+                            <tr>
+                                <th>City</th>
+                                <th class="text-center">BC Rank</th>
+                                <th class="text-center">Deg Rank</th>
+                                <th class="text-center">Divergence (Δ)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for gw in gateways %}
+                            <tr>
+                                <td>
+                                    <strong>{{ gw.latin_name }}</strong>
+                                    <div class="fs-xs text-muted">{{ gw.modern_name }}</div>
+                                </td>
+                                <td class="text-center fw-bold text-dark">#{{ gw.betweenness_rank }}</td>
+                                <td class="text-center text-muted">#{{ gw.degree_rank }}</td>
+                                <td class="text-center">
+                                    <span class="badge-cluster badge-cluster-b" style="padding: 2px 8px;">
+                                        +{{ gw.divergence }} ranks
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-2 mt-3 rounded bg-light border border-subtle fs-xs text-muted">
+                    <i class="bi bi-info-circle me-1"></i>
+                    <strong>DH Insight:</strong> <em>Pisae</em> and <em>Genua</em> control the Ligurian coastal gateway to Gaul, while <em>Nola</em> funnels traffic between Campania and southern Italy.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Row: Betweenness vs Degree with View Switcher -->
+    <div class="card-clean p-3 px-4 mb-3 d-flex flex-row justify-content-between align-items-center">
+        <div>
+            <span class="small fw-semibold text-dark">Ranking Display Mode:</span>
+            <span class="small text-muted ms-1">Switch between top ranking leaders and full dataset</span>
+        </div>
+        <div class="btn-group btn-group-sm" role="group">
+            <button type="button" class="btn btn-outline-secondary active" id="btnTop15" onclick="switchView('top15')">
+                Top 15 Ranking
+            </button>
+            <button type="button" class="btn btn-outline-secondary" id="btnAll45" onclick="switchView('all45')">
+                All 45 Cities
+            </button>
+        </div>
+    </div>
+
     <div class="row g-4 mb-4">
         <div class="col-lg-6">
             <div class="card-clean p-4 h-100">
-                <h5 class="mb-1">Betweenness Centrality</h5>
-                <p class="small text-muted mb-3">Fraction of all shortest paths passing through a city (unweighted).</p>
-                <div id="bcChart" style="height: 500px;"></div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Betweenness Centrality</h5>
+                    <span class="fs-xs text-muted" id="bcViewLabel">Top 15 Cities</span>
+                </div>
+                <p class="small text-muted mb-3">Fraction of all shortest network paths passing through each city (unweighted).</p>
+                <div id="bcChart" style="height: 520px;"></div>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="card-clean p-4 h-100">
-                <h5 class="mb-1">Degree Centrality</h5>
-                <p class="small text-muted mb-3">Count of direct road links to other selected Roman cities.</p>
-                <div id="dcChart" style="height: 500px;"></div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Degree Centrality</h5>
+                    <span class="fs-xs text-muted" id="dcViewLabel">Top 15 Cities</span>
+                </div>
+                <p class="small text-muted mb-3">Normalized count of direct road connections to other selected Roman cities.</p>
+                <div id="dcChart" style="height: 520px;"></div>
             </div>
         </div>
     </div>
 
-    <!-- Distance Weighted Chart -->
-    <div class="card-clean p-4">
-        <h5 class="mb-1">Distance-Weighted Betweenness Centrality</h5>
-        <p class="small text-muted mb-3">
-            Calculated along physical Roman highway lengths (<code>weight="length_km"</code>) assuming travelers strictly minimize cumulative road distance.
-        </p>
-        <div id="bcWeightedChart" style="height: 440px;"></div>
+    <!-- Distance Weighted Chart & Correlation Reflection -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card-clean p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h5 class="mb-0">Distance-Weighted Betweenness Centrality</h5>
+                    <span class="fs-xs text-muted" id="bcWViewLabel">Top 15 Cities</span>
+                </div>
+                <p class="small text-muted mb-3">
+                    Calculated along physical Roman highway lengths (<code>weight="length_km"</code>) assuming journeys strictly minimize cumulative road distance.
+                </p>
+                <div id="bcWeightedChart" style="height: 480px;"></div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card-clean p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="mb-2">Topological vs. Metric Routing</h5>
+                    <p class="small text-muted mb-3">
+                        Pearson correlation between unweighted and metric distance-weighted Betweenness Centrality:
+                    </p>
+                    <div class="p-3 rounded border border-subtle bg-light text-center mb-3">
+                        <div class="fs-xs text-uppercase text-muted fw-semibold">Pearson Correlation (r)</div>
+                        <div class="fs-2 fw-bold text-dark font-monospace">{{ pearson_r }}</div>
+                        <div class="fs-xs text-muted mt-1">Moderate-to-Strong positive correlation</div>
+                    </div>
+                    <div class="prose fs-xs text-muted">
+                        <p class="mb-2">
+                            <strong>Why is $r \approx 0.50$?</strong> An unweighted shortest-path algorithm treats each road segment as 1 hop, regardless of whether it is 25 km or 180 km long.
+                        </p>
+                        <p class="mb-0">
+                            When metric length ($km$) is applied, long arterial highways across the Apennines gain higher cumulative cost, shifting betweenness towards dense, shorter corridors in Latium and Campania.
+                        </p>
+                    </div>
+                </div>
+                <div class="pt-3 border-top mt-3">
+                    <a href="{{ url_for('methodology.methodology') }}" class="small text-decoration-none fw-semibold" style="color:var(--accent-roman);">
+                        Read Methodology & Math Formulas &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const bcData = {{ bc_chart|safe }};
-        const dcData = {{ dc_chart|safe }};
-        const bcWData = {{ bc_w_chart|safe }};
+    const bcTop15 = {{ bc_top15|safe }};
+    const bcAll = {{ bc_all|safe }};
+    const dcTop15 = {{ dc_top15|safe }};
+    const dcAll = {{ dc_all|safe }};
+    const bcWTop15 = {{ bc_w_top15|safe }};
+    const bcWAll = {{ bc_w_all|safe }};
+    const quadrantPoints = {{ quadrant_points|safe }};
+    const meanDc = {{ mean_dc }};
+    const meanBc = {{ mean_bc }};
 
-        function renderBar(elemId, data, xTitle) {
-            if (!data.labels || data.labels.length === 0) {
-                document.getElementById(elemId).innerHTML = "<div class='text-muted p-5 text-center'><em>No data available.</em></div>";
-                return;
-            }
-            const labels = [...data.labels].reverse();
-            const values = [...data.values].reverse();
-            
-            // Sleek uniform color palette with highlight on top cities
-            const colors = values.map(v => v > 0.3 ? '#7c2d37' : '#9ca3af');
+    let currentView = 'top15';
 
-            const trace = {
-                x: values,
-                y: labels,
-                type: 'bar',
-                orientation: 'h',
-                marker: { color: colors }
-            };
-
-            const layout = {
-                margin: { l: 110, r: 20, t: 10, b: 35 },
-                xaxis: { title: { text: xTitle, font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
-                yaxis: { automargin: true, tickfont: { size: 10, color: '#374151' } },
-                plot_bgcolor: '#ffffff',
-                paper_bgcolor: '#ffffff',
-                font: { family: 'Inter, sans-serif' }
-            };
-
-            Plotly.newPlot(elemId, [trace], layout, {responsive: true, displayModeBar: false});
+    function renderBar(elemId, data, xTitle) {
+        if (!data.labels || data.labels.length === 0) {
+            document.getElementById(elemId).innerHTML = "<div class='text-muted p-5 text-center'><em>No data available.</em></div>";
+            return;
         }
+        const labels = [...data.labels].reverse();
+        const moderns = [...data.modern].reverse();
+        const values = [...data.values].reverse();
+        const clusters = [...data.clusters].reverse();
+        
+        const colors = clusters.map(c => {
+            if (c === 'A') return '#b45309';
+            if (c === 'B') return '#0369a1';
+            return '#047857';
+        });
 
-        renderBar('bcChart', bcData, 'Betweenness Score (0–1)');
-        renderBar('dcChart', dcData, 'Degree Centrality Score (0–1)');
-        renderBar('bcWeightedChart', bcWData, 'Distance-Weighted Betweenness Score (0–1)');
+        const trace = {
+            x: values,
+            y: labels,
+            text: moderns.map((m, idx) => `${m} (${values[idx]})`),
+            hoverinfo: 'x+text',
+            type: 'bar',
+            orientation: 'h',
+            marker: { color: colors, opacity: 0.88 }
+        };
+
+        const layout = {
+            margin: { l: 110, r: 25, t: 10, b: 35 },
+            xaxis: { title: { text: xTitle, font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
+            yaxis: { automargin: true, tickfont: { size: currentView === 'all45' ? 9 : 11, color: '#374151' } },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            font: { family: 'Inter, sans-serif' }
+        };
+
+        Plotly.newPlot(elemId, [trace], layout, {responsive: true, displayModeBar: false});
+    }
+
+    function renderQuadrantPlot() {
+        if (!quadrantPoints || quadrantPoints.length === 0) return;
+
+        const clusterColors = { 'A': '#b45309', 'B': '#0369a1', 'C': '#047857' };
+        
+        const traces = ['A', 'B', 'C'].map(cLabel => {
+            const subset = quadrantPoints.filter(p => p.cluster === cLabel);
+            const clusterName = cLabel === 'A' ? 'Cluster A (Macro-Hubs)' : (cLabel === 'B' ? 'Cluster B (Connectors)' : 'Cluster C (Peripheral)');
+            return {
+                x: subset.map(p => p.dc),
+                y: subset.map(p => p.bc),
+                text: subset.map(p => p.latin),
+                customdata: subset.map(p => `${p.modern} (${p.region})<br>Betweenness Rank: #${p.bc_rank}<br>Degree Rank: #${p.dc_rank} (${p.degree} links)`),
+                hovertemplate: '<b>%{text}</b><br>%{customdata}<br>Degree: %{x}<br>Betweenness: %{y}<extra></extra>',
+                mode: 'markers+text',
+                type: 'scatter',
+                name: clusterName,
+                textposition: 'top center',
+                textfont: { size: 9, family: 'Inter', color: '#4b5563' },
+                marker: { size: 9, color: clusterColors[cLabel], opacity: 0.85 }
+            };
+        });
+
+        const layout = {
+            xaxis: { 
+                title: { text: 'Degree Centrality (CD)', font: { size: 11, color: '#6b7280' } }, 
+                automargin: true, 
+                gridcolor: '#f3f4f6' 
+            },
+            yaxis: { 
+                title: { text: 'Betweenness Centrality (CB)', font: { size: 11, color: '#6b7280' } }, 
+                automargin: true, 
+                gridcolor: '#f3f4f6' 
+            },
+            shapes: [
+                { type: 'line', x0: meanDc, x1: meanDc, y0: 0, y1: 0.8, line: { color: '#d1d5db', width: 1, dash: 'dash' } },
+                { type: 'line', x0: 0, x1: 0.16, y0: meanBc, y1: meanBc, line: { color: '#d1d5db', width: 1, dash: 'dash' } }
+            ],
+            margin: { l: 50, r: 20, t: 15, b: 40 },
+            legend: { orientation: 'h', y: -0.15, font: { size: 10 } },
+            hovermode: 'closest',
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            font: { family: 'Inter, sans-serif' }
+        };
+
+        Plotly.newPlot('quadrantPlot', traces, layout, {responsive: true, displayModeBar: false});
+    }
+
+    function switchView(view) {
+        currentView = view;
+        const btnTop15 = document.getElementById('btnTop15');
+        const btnAll45 = document.getElementById('btnAll45');
+        const bcLabel = document.getElementById('bcViewLabel');
+        const dcLabel = document.getElementById('dcViewLabel');
+        const bcWLabel = document.getElementById('bcWViewLabel');
+
+        if (view === 'top15') {
+            btnTop15.classList.add('active');
+            btnAll45.classList.remove('active');
+            bcLabel.textContent = 'Top 15 Cities';
+            dcLabel.textContent = 'Top 15 Cities';
+            bcWLabel.textContent = 'Top 15 Cities';
+            renderBar('bcChart', bcTop15, 'Betweenness Centrality (0–1)');
+            renderBar('dcChart', dcTop15, 'Degree Centrality (0–1)');
+            renderBar('bcWeightedChart', bcWTop15, 'Distance-Weighted BC (0–1)');
+        } else {
+            btnAll45.classList.add('active');
+            btnTop15.classList.remove('active');
+            bcLabel.textContent = 'All 45 Cities';
+            dcLabel.textContent = 'All 45 Cities';
+            bcWLabel.textContent = 'All 45 Cities';
+            renderBar('bcChart', bcAll, 'Betweenness Centrality (0–1)');
+            renderBar('dcChart', dcAll, 'Degree Centrality (0–1)');
+            renderBar('bcWeightedChart', bcWAll, 'Distance-Weighted BC (0–1)');
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        renderQuadrantPlot();
+        switchView('top15');
     });
 </script>
 {% endblock %}

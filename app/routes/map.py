@@ -11,10 +11,13 @@ def map_view():
     folium_path: Path | None = DataLoader.folium_html_path()
     has_map = bool(folium_path and folium_path.exists())
     is_ready = DataLoader.is_ready()
+    cities = DataLoader.cities() or []
+    cities_sorted = sorted(cities, key=lambda c: c.get("latin_name", ""))
     return render_template(
         "map.html",
         has_map=has_map,
         is_ready=is_ready,
+        cities=cities_sorted,
         title="Interactive Roman Italy Map",
     )
 

@@ -239,27 +239,44 @@ def create_folium_map(
         location=[center_lat, center_lon],
         zoom_start=zoom,
         tiles="OpenStreetMap",
+        control_scale=True,
         attr=(
-            "Map tiles &copy; OpenStreetMap contributors; "
-            "Road data: Itiner-e (de Soto et al., 2025, CC BY 4.0); "
-            "Settlements: Pleiades (2025, CC BY 3.0 US)"
+            "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors; "
+            "Roads: <a href='https://itiner-e.org'>Itiner-e</a> (CC BY 4.0); "
+            "Settlements: <a href='https://pleiades.stoa.org'>Pleiades</a> (CC BY 3.0 US)"
         ),
     )
+
+    # --- Fullscreen plugin ---
+    try:
+        folium.plugins.Fullscreen(
+            position="topright",
+            title="Expand map to fullscreen",
+            title_cancel="Exit fullscreen",
+            force_separate_button=True,
+        ).add_to(m)
+    except Exception as e:
+        logger.warning("Could not add folium plugin: %s", e)
 
     # --- Road network layer ---
     if roads_gdf is not None and len(roads_gdf) > 0:
         try:
-            road_layer = folium.FeatureGroup(name="Roman Roads (Itiner-e)", show=True)
+            road_layer = folium.FeatureGroup(name="Roman Consular Highways (Itiner-e)", show=True)
             folium.GeoJson(
                 roads_gdf.__geo_interface__,
                 style_function=lambda f: {
                     "color": "#8B5E3C",
-                    "weight": 1.2,
-                    "opacity": 0.55,
+                    "weight": 1.5,
+                    "opacity": 0.65,
+                },
+                highlight_function=lambda f: {
+                    "color": "#7c2d37",
+                    "weight": 3.0,
+                    "opacity": 0.95,
                 },
                 tooltip=folium.GeoJsonTooltip(
                     fields=[c for c in ["road_name", "length_km"] if c in roads_gdf.columns],
-                    aliases=["Road Name", "Length (km)"],
+                    aliases=["Consular Route:", "Length (km):"],
                     sticky=False,
                 ),
             ).add_to(road_layer)
@@ -273,50 +290,76 @@ def create_folium_map(
     bc_min, bc_max = bc.min(), bc.max()
     bc_range = bc_max - bc_min if bc_max > bc_min else 1.0
 
+    cluster_badge_styles = {
+        "A": {"bg": "#fef3c7", "text": "#92400e", "border": "#fde68a", "label": "Macro-Hub"},
+        "B": {"bg": "#e0f2fe", "text": "#075985", "border": "#bae6fd", "label": "Regional Connector"},
+        "C": {"bg": "#ecfdf5", "text": "#065f46", "border": "#a7f3d0", "label": "Peripheral / Port"},
+    }
+
     for label in ["A", "B", "C"]:
         cluster_layer = folium.FeatureGroup(
             name=f"Cluster {label} — {CLUSTER_LEGEND_LABELS.get(label, label)}",
             show=True,
         )
         colour = CLUSTER_COLOURS.get(label, "#999999")
+        badge_style = cluster_badge_styles.get(label, {"bg": "#f3f4f6", "text": "#374151", "border": "#d1d5db", "label": "Cluster"})
         mask = clustered_df["cluster_label"] == label
         subset = clustered_df[mask]
 
         for _, row in subset.iterrows():
             bc_val = float(row["betweenness_centrality"])
-            # Radius: 4–18 px
-            radius = 4 + 14 * ((bc_val - bc_min) / bc_range) ** 0.6
+            # Radius: 5–18 px
+            radius = 5 + 13 * ((bc_val - bc_min) / bc_range) ** 0.6
+            bc_pct = min(100.0, max(5.0, (bc_val / (bc_max if bc_max > 0 else 1.0)) * 100))
 
             pleiades_url = f"https://pleiades.stoa.org/places/{int(row['pleiades_id'])}"
 
             popup_html = f"""
-            <div style="font-family:serif; min-width:220px;">
-              <h4 style="margin:4px 0; color:#5C3317;">{row['latin_name']}</h4>
-              <p style="margin:2px 0; font-size:12px; color:#555;">{row['modern_name']}</p>
-              <hr style="margin:6px 0; border-color:#ddd;">
-              <table style="font-size:11px; width:100%;">
-                <tr><td><b>Region:</b></td><td>{row['region']}</td></tr>
-                <tr><td><b>Cluster:</b></td><td>{label} — {CLUSTER_LEGEND_LABELS.get(label,'')}</td></tr>
-                <tr><td><b>Degree centrality:</b></td><td>{row['degree_centrality']:.4f} (rank #{row.get('degree_rank','?')})</td></tr>
-                <tr><td><b>Betweenness:</b></td><td>{row['betweenness_centrality']:.4f} (rank #{row.get('betweenness_rank','?')})</td></tr>
-                <tr><td><b>Betweenness (km-weighted):</b></td><td>{row.get('betweenness_centrality_weighted',0):.4f}</td></tr>
-                <tr><td><b>Direct connections:</b></td><td>{int(row['degree'])}</td></tr>
-              </table>
-              <p style="margin:6px 0 2px; font-size:10px;">
-                <a href="{pleiades_url}" target="_blank">Pleiades #{int(row['pleiades_id'])}</a>
-              </p>
+            <div style="font-family:'Inter',system-ui,-apple-system,sans-serif; min-width:240px; padding:2px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:{badge_style['text']}; background:{badge_style['bg']}; padding:2px 8px; border-radius:9999px; border:1px solid {badge_style['border']};">
+                  Cluster {label} · {badge_style['label']}
+                </span>
+                <span style="font-size:11px; font-weight:600; color:#4b5563;">Rank #{row.get('betweenness_rank', '?')}</span>
+              </div>
+              <h4 style="margin:2px 0 2px 0; font-family:'Lora',Georgia,serif; font-size:16px; font-weight:700; color:#111827;">{row['latin_name']}</h4>
+              <div style="font-size:12px; color:#4b5563; margin-bottom:8px;">{row['modern_name']} · <span style="color:#6b7280;">{row['region']}</span></div>
+              
+              <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px; padding:8px 10px; margin-bottom:8px; font-size:11px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+                  <span style="color:#6b7280;">Betweenness:</span>
+                  <strong style="color:#111827;">{bc_val:.4f}</strong>
+                </div>
+                <div style="height:4px; width:100%; background:#e5e7eb; border-radius:2px; margin-bottom:6px; overflow:hidden;">
+                  <div style="height:100%; width:{bc_pct:.1f}%; background:#7c2d37; border-radius:2px;"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+                  <span style="color:#6b7280;">Direct Links (Degree):</span>
+                  <strong style="color:#111827;">{int(row['degree'])} ({row['degree_centrality']:.4f})</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="color:#6b7280;">Distance-Weighted BC:</span>
+                  <strong style="color:#111827;">{float(row.get('betweenness_centrality_weighted', 0)):.4f}</strong>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; color:#9ca3af;">Pleiades #{int(row['pleiades_id'])}</span>
+                <a href="{pleiades_url}" target="_blank" style="font-size:11px; color:#7c2d37; text-decoration:none; font-weight:600;">
+                  Gazetteer Record &rarr;
+                </a>
+              </div>
             </div>"""
 
             folium.CircleMarker(
                 location=[row["lat"], row["lon"]],
                 radius=radius,
-                color="black",
-                weight=0.6,
+                color="#111827",
+                weight=0.8,
                 fill=True,
                 fill_color=colour,
-                fill_opacity=0.85,
-                popup=folium.Popup(popup_html, max_width=280),
-                tooltip=f"{row['latin_name']} ({row['modern_name']}) — Cluster {label}",
+                fill_opacity=0.88,
+                popup=folium.Popup(popup_html, max_width=290),
+                tooltip=f"<b>{row['latin_name']}</b> ({row['modern_name']}) — Cluster {label} · BC #{row.get('betweenness_rank', '?')}",
             ).add_to(cluster_layer)
 
         cluster_layer.add_to(m)
@@ -326,19 +369,28 @@ def create_folium_map(
 
     # --- Custom legend ---
     legend_html = """
-    <div style="position:fixed; bottom:30px; left:30px; z-index:9999;
-                background:#fff; padding:12px 16px; border-radius:8px;
-                border:1px solid #ccc; font-family:serif; font-size:12px;
-                box-shadow: 2px 2px 6px rgba(0,0,0,0.2);">
-      <b style="font-size:13px;">K-Means Clusters (k=3)</b><br>
-      <small style="color:#666;">Node size ∝ Betweenness Centrality</small><br><br>
-      <span style="background:#E69F00;width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #333;"></span>
-        Cluster A — High-Connectivity Hubs<br>
-      <span style="background:#56B4E9;width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #333;"></span>
-        Cluster B — Regional Connectors<br>
-      <span style="background:#009E73;width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #333;"></span>
-        Cluster C — Peripheral Cities<br><br>
-      <small style="color:#888;">Road data: Itiner-e (CC BY 4.0)<br>Settlements: Pleiades (CC BY 3.0 US)</small>
+    <div style="position:fixed; bottom:25px; left:20px; z-index:9999;
+                background:rgba(255,255,255,0.95); backdrop-filter:blur(4px);
+                padding:12px 16px; border-radius:8px; border:1px solid #e5e7eb;
+                font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:11px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width:260px;">
+      <div style="font-family:'Lora',serif; font-weight:700; font-size:13px; color:#111827; margin-bottom:2px;">K-Means Clusters (k=3)</div>
+      <div style="color:#6b7280; font-size:10px; margin-bottom:8px;">Node radius ∝ Betweenness Centrality</div>
+      <div style="display:flex; align-items:center; margin-bottom:4px;">
+        <span style="background:#E69F00; width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid #111; margin-right:8px; flex-shrink:0;"></span>
+        <span><strong>Cluster A:</strong> Macro-Hubs</span>
+      </div>
+      <div style="display:flex; align-items:center; margin-bottom:4px;">
+        <span style="background:#56B4E9; width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid #111; margin-right:8px; flex-shrink:0;"></span>
+        <span><strong>Cluster B:</strong> Regional Connectors</span>
+      </div>
+      <div style="display:flex; align-items:center; margin-bottom:8px;">
+        <span style="background:#009E73; width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid #111; margin-right:8px; flex-shrink:0;"></span>
+        <span><strong>Cluster C:</strong> Peripheral & Port Termini</span>
+      </div>
+      <div style="font-size:9.5px; color:#9ca3af; border-top:1px solid #f3f4f6; padding-top:6px;">
+        Itiner-e (CC BY 4.0) · Pleiades (CC BY 3.0 US)
+      </div>
     </div>"""
     m.get_root().html.add_child(folium.Element(legend_html))
 
