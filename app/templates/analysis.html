@@ -244,50 +244,95 @@
     function renderQuadrantPlot() {
         if (!quadrantPoints || quadrantPoints.length === 0) return;
 
-        const clusterColors = { 'A': '#b45309', 'B': '#0369a1', 'C': '#047857' };
-        
+        const clusterColors   = { 'A': '#b45309', 'B': '#0369a1', 'C': '#047857' };
+        const clusterSizes    = { 'A': 14,         'B': 9,          'C': 8         };
+
+        // Only label the top-8 cities by betweenness so the chart stays readable.
+        // Everything else is readable on hover.
+        const sorted = [...quadrantPoints].sort((a, b) => b.bc - a.bc);
+        const labelledCities = new Set(sorted.slice(0, 8).map(p => p.latin));
+
         const traces = ['A', 'B', 'C'].map(cLabel => {
             const subset = quadrantPoints.filter(p => p.cluster === cLabel);
-            const clusterName = cLabel === 'A' ? 'Cluster A (Macro-Hubs)' : (cLabel === 'B' ? 'Cluster B (Connectors)' : 'Cluster C (Peripheral)');
+            const clusterName = cLabel === 'A' ? 'Cluster A — Macro-Hubs'
+                              : cLabel === 'B' ? 'Cluster B — Connectors'
+                                               : 'Cluster C — Peripheral';
             return {
                 x: subset.map(p => p.dc),
                 y: subset.map(p => p.bc),
-                text: subset.map(p => p.latin),
-                customdata: subset.map(p => `${p.modern} (${p.region})<br>Betweenness Rank: #${p.bc_rank}<br>Degree Rank: #${p.dc_rank} (${p.degree} links)`),
-                hovertemplate: '<b>%{text}</b><br>%{customdata}<br>Degree: %{x}<br>Betweenness: %{y}<extra></extra>',
+                // Show label text only for top cities; empty string = no label
+                text:         subset.map(p => labelledCities.has(p.latin) ? p.latin : ''),
+                customdata:   subset.map(p =>
+                    `<b>${p.latin}</b> (${p.modern})<br>` +
+                    `${p.region}<br>` +
+                    `BC Rank: <b>#${p.bc_rank}</b> · Score: ${p.bc}<br>` +
+                    `Degree Rank: #${p.dc_rank} · Links: ${p.degree}`
+                ),
+                hovertemplate: '%{customdata}<extra></extra>',
                 mode: 'markers+text',
                 type: 'scatter',
                 name: clusterName,
                 textposition: 'top center',
-                textfont: { size: 9, family: 'Inter', color: '#4b5563' },
-                marker: { size: 9, color: clusterColors[cLabel], opacity: 0.85 }
+                textfont: { size: 10, family: 'Inter, sans-serif', color: '#1f2937' },
+                marker: {
+                    size: clusterSizes[cLabel],
+                    color: clusterColors[cLabel],
+                    opacity: 0.88,
+                    line: { color: '#ffffff', width: 1 }
+                }
             };
         });
 
+        // Quadrant annotation labels
+        const annotations = [
+            { x: 0.015, y: 0.72, text: '◀ Low Degree · High Betweenness<br><i>Gateway Chokepoints</i>',
+              showarrow: false, font: { size: 9, color: '#6b7280' }, align: 'left', xanchor: 'left' },
+            { x: 0.115, y: 0.72, text: 'High Degree · High Betweenness ▶<br><i>Super Hubs</i>',
+              showarrow: false, font: { size: 9, color: '#6b7280' }, align: 'right', xanchor: 'right' },
+            { x: 0.115, y: 0.005, text: 'High Degree · Low Betweenness ▶<br><i>Local Crossroads</i>',
+              showarrow: false, font: { size: 9, color: '#6b7280' }, align: 'right', xanchor: 'right' },
+            { x: 0.015, y: 0.005, text: '◀ Low Degree · Low Betweenness<br><i>Peripheral Termini</i>',
+              showarrow: false, font: { size: 9, color: '#6b7280' }, align: 'left', xanchor: 'left' },
+        ];
+
         const layout = {
-            xaxis: { 
-                title: { text: 'Degree Centrality (CD)', font: { size: 11, color: '#6b7280' } }, 
-                automargin: true, 
-                gridcolor: '#f3f4f6' 
+            xaxis: {
+                title: { text: 'Degree Centrality (C<sub>D</sub>)', font: { size: 12, color: '#6b7280' } },
+                automargin: true,
+                gridcolor: '#f3f4f6',
+                zeroline: false,
+                range: [0, 0.17]
             },
-            yaxis: { 
-                title: { text: 'Betweenness Centrality (CB)', font: { size: 11, color: '#6b7280' } }, 
-                automargin: true, 
-                gridcolor: '#f3f4f6' 
+            yaxis: {
+                title: { text: 'Betweenness Centrality (C<sub>B</sub>)', font: { size: 12, color: '#6b7280' } },
+                automargin: true,
+                gridcolor: '#f3f4f6',
+                zeroline: false,
+                range: [-0.02, 0.76]
             },
             shapes: [
-                { type: 'line', x0: meanDc, x1: meanDc, y0: 0, y1: 0.8, line: { color: '#d1d5db', width: 1, dash: 'dash' } },
-                { type: 'line', x0: 0, x1: 0.16, y0: meanBc, y1: meanBc, line: { color: '#d1d5db', width: 1, dash: 'dash' } }
+                // Vertical mean line
+                { type: 'line', x0: meanDc, x1: meanDc, y0: -0.02, y1: 0.76,
+                  line: { color: '#9ca3af', width: 1, dash: 'dot' } },
+                // Horizontal mean line
+                { type: 'line', x0: 0, x1: 0.17, y0: meanBc, y1: meanBc,
+                  line: { color: '#9ca3af', width: 1, dash: 'dot' } }
             ],
-            margin: { l: 50, r: 20, t: 15, b: 40 },
-            legend: { orientation: 'h', y: -0.15, font: { size: 10 } },
+            annotations: annotations,
+            margin: { l: 55, r: 20, t: 20, b: 55 },
+            legend: { orientation: 'h', y: -0.17, font: { size: 11 } },
             hovermode: 'closest',
+            hoverlabel: {
+                bgcolor: '#1f2937',
+                bordercolor: '#374151',
+                font: { color: '#f9fafb', size: 12, family: 'Inter, sans-serif' }
+            },
             plot_bgcolor: '#ffffff',
             paper_bgcolor: '#ffffff',
             font: { family: 'Inter, sans-serif' }
         };
 
-        Plotly.newPlot('quadrantPlot', traces, layout, {responsive: true, displayModeBar: false});
+        Plotly.newPlot('quadrantPlot', traces, layout, { responsive: true, displayModeBar: false });
     }
 
     function switchView(view) {
