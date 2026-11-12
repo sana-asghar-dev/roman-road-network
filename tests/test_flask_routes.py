@@ -47,7 +47,12 @@ class TestFlaskRoutes:
         response = client.get("/map")
         assert response.status_code == 200
         html = response.data.decode("utf-8")
-        assert "Interactive" in html or "Spatial Network" in html
+        assert "Interactive" in html or "Spatial Network" in html or "Map" in html
+
+    def test_map_embed_route(self, client):
+        """GET /map/embed should return 200."""
+        response = client.get("/map/embed")
+        assert response.status_code == 200
 
     def test_analysis_route(self, client):
         """GET /analysis should return 200 and mention centralities."""

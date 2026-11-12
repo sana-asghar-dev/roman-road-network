@@ -20,11 +20,14 @@
 
 <div class="container mb-5">
     <!-- Map Canvas Card -->
-    <div class="card-clean overflow-hidden mb-4">
-        {% if folium_html %}
-            <div style="height: 680px; width: 100%;">
-                {{ folium_html|safe }}
-            </div>
+    <div class="card-clean overflow-hidden mb-4" style="background-color: #f8fafc;">
+        {% if has_map %}
+            <iframe 
+                src="{{ url_for('map.map_embed') }}" 
+                style="width: 100%; height: 700px; border: 0; display: block;" 
+                loading="lazy"
+                title="Interactive Roman Road Network Map">
+            </iframe>
         {% else %}
             <div class="p-5 text-center text-muted">
                 <p>Interactive Folium map output not found. Run <code>python scripts/run_pipeline.py</code> to compile.</p>
