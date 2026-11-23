@@ -1,11 +1,6 @@
 # The Three Connectivity Groups — K-Means Clustering Results
 ## Roman Road Network Analysis · DH Lab Seminar · Autumn 2026
 
-This document fulfils the proposal requirement:
-> *"Explain briefly the three connectivity groups and examples of them."*
-
----
-
 ## How the Groups Were Formed
 
 K-Means clustering (k=3, random_state=42) was applied to two standardised features per city:
