@@ -238,13 +238,14 @@ def create_folium_map(
     m = folium.Map(
         location=[center_lat, center_lon],
         zoom_start=zoom,
-        tiles="OpenStreetMap",
-        control_scale=True,
+        tiles="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
         attr=(
-            "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors; "
-            "Roads: <a href='https://itiner-e.org'>Itiner-e</a> (CC BY 4.0); "
-            "Settlements: <a href='https://pleiades.stoa.org'>Pleiades</a> (CC BY 3.0 US)"
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>; '
+            'Roads: <a href="https://itiner-e.org">Itiner-e</a> (CC BY 4.0); '
+            'Settlements: <a href="https://pleiades.stoa.org">Pleiades</a> (CC BY 3.0 US)'
         ),
+        name="CartoDB Positron",
+        control_scale=True,
     )
 
     # --- Fullscreen plugin ---
