@@ -284,11 +284,27 @@
 
         // Render Scatter Plot
         if (scatterTraces && scatterTraces.length > 0) {
-            const traces = scatterTraces.map(t => {
+            // Draw order: C → B → A so Cluster A (Roma & Capua) renders on top
+            const drawOrder = ['C', 'B', 'A'];
+            const orderedTraces = drawOrder
+                .map(lbl => scatterTraces.find(t => t.name.includes(`Cluster ${lbl}`)))
+                .filter(Boolean);
+
+            // Compute axis ranges from all data points so Roma/Capua (DC≈0.136) are never clipped
+            const allX = scatterTraces.flatMap(t => t.x);
+            const allY = scatterTraces.flatMap(t => t.y);
+            const xMax = allX.length > 0 ? Math.max(...allX) * 1.14 : 0.18;
+            const yMax = allY.length > 0 ? Math.max(...allY) * 1.12 : 0.6;
+
+            const traces = orderedTraces.map(t => {
                 let col = '#4b5563';
                 if (t.name.includes('Cluster A')) col = '#b45309';
                 else if (t.name.includes('Cluster B')) col = '#0369a1';
                 else if (t.name.includes('Cluster C')) col = '#047857';
+
+                // Label only top-3 cities per cluster (by BC) to keep chart readable
+                const sortedIdx = t.y.map((v, i) => ({v, i})).sort((a, b) => b.v - a.v).slice(0, 3).map(o => o.i);
+                const labelSet = new Set(sortedIdx);
 
                 return {
                     x: t.x,
@@ -296,16 +312,16 @@
                     mode: 'markers+text',
                     type: 'scatter',
                     name: t.name.split(':')[0].trim(),
-                    text: t.text,
-                    customdata: t.text.map((txt, idx) => `${t.modern[idx]} (${t.region[idx]})<br>Direct links: ${t.degree[idx]}`),
-                    hovertemplate: '<b>%{text}</b><br>%{customdata}<br>Degree: %{x}<br>Betweenness: %{y}<extra></extra>',
+                    text: t.text.map((txt, i) => labelSet.has(i) ? txt : ''),
+                    customdata: t.text.map((txt, idx) => `<b>${txt}</b> · ${t.modern[idx]}<br>${t.region[idx]} · Links: ${t.degree[idx]}`),
+                    hovertemplate: '%{customdata}<br>DC: %{x:.4f} · BC: %{y:.4f}<extra></extra>',
                     textposition: 'top center',
-                    textfont: { size: 9, family: 'Inter', color: '#4b5563' },
-                    marker: { size: 8, color: col, opacity: 0.85 }
+                    textfont: { size: 9, family: 'Inter', color: '#1f2937' },
+                    marker: { size: t.name.includes('Cluster A') ? 13 : 8, color: col, opacity: 0.90, line: { color: '#fff', width: 1 } }
                 };
             });
 
-            // Add Centroid trace
+            // Add Centroid trace last (always on top)
             if (centroids && centroids.length > 0) {
                 traces.push({
                     x: centroids.map(c => c.x),
@@ -314,7 +330,7 @@
                     type: 'scatter',
                     name: '★ Centroids',
                     text: centroids.map(c => c.label),
-                    hovertemplate: '<b>%{text}</b><br>Mean Degree: %{x}<br>Mean Betweenness: %{y}<extra></extra>',
+                    hovertemplate: '<b>%{text}</b><br>Mean Degree: %{x:.4f}<br>Mean Betweenness: %{y:.4f}<extra></extra>',
                     marker: {
                         size: 14,
                         symbol: 'diamond',
@@ -325,12 +341,25 @@
             }
 
             const layout = {
-                xaxis: { title: { text: 'Degree Centrality (CD)', font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
-                yaxis: { title: { text: 'Betweenness Centrality (CB)', font: { size: 11, color: '#6b7280' } }, automargin: true, gridcolor: '#f3f4f6' },
-                margin: { l: 50, r: 20, t: 10, b: 40 },
-                legend: { orientation: 'h', y: -0.15 },
+                xaxis: {
+                    title: { text: 'Degree Centrality (C<sub>D</sub>)', font: { size: 11, color: '#6b7280' } },
+                    automargin: true,
+                    gridcolor: '#f3f4f6',
+                    zeroline: false,
+                    range: [0, xMax]
+                },
+                yaxis: {
+                    title: { text: 'Betweenness Centrality (C<sub>B</sub>)', font: { size: 11, color: '#6b7280' } },
+                    automargin: true,
+                    gridcolor: '#f3f4f6',
+                    zeroline: false,
+                    range: [0, yMax]
+                },
+                margin: { l: 55, r: 20, t: 10, b: 50 },
+                legend: { orientation: 'h', y: -0.17 },
                 hovermode: 'closest',
-                plot_bgcolor: '#ffffff',
+                hoverlabel: { bgcolor: '#1f2937', bordercolor: '#374151', font: { color: '#f9fafb', size: 12, family: 'Inter, sans-serif' } },
+                plot_bgcolor: '#fafafa',
                 paper_bgcolor: '#ffffff',
                 font: { family: 'Inter, sans-serif' }
             };
